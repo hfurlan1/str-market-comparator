@@ -6,7 +6,7 @@ import logging
 import sys
 from pathlib import Path
 
-from . import ingest
+from . import clean, ingest
 from .config import ConfigError, load_markets, load_settings
 from .runlog import record_stage
 
@@ -42,6 +42,17 @@ def stage_ingest(markets, settings, args) -> None:
               f"calendar {s['calendar_rows']:>11,}")
 
 
+def stage_clean(markets, settings, args) -> None:
+    summary = clean.run(markets, settings)
+    record_stage(Path(settings["paths"]["processed"]) / "run_log.json", "clean",
+                 {"settings": {"filters": settings["filters"], "fx": settings["fx"]},
+                  "markets": summary})
+    for slug, s in summary.items():
+        lst, cal = s["listings"], s["calendar"]
+        print(f"  {slug:<16} listings {lst['rows_in']:>7,} -> {lst['rows_out']:>6,}   "
+              f"calendar {cal['rows_in']:>11,} -> {cal['rows_out']:>10,}")
+
+
 def stage_not_built(name: str):
     def _stage(markets, settings, args) -> None:
         raise NotImplementedError(f"the '{name}' stage is not built yet")
@@ -50,7 +61,7 @@ def stage_not_built(name: str):
 
 HANDLERS = {
     "ingest": stage_ingest,
-    "clean": stage_not_built("clean"),
+    "clean": stage_clean,
     "analyze": stage_not_built("analyze"),
     "publish": stage_not_built("publish"),
 }
@@ -65,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         for stage in (STAGES if args.command == "run" else (args.command,)):
             print(f"[{stage}]")
             HANDLERS[stage](markets, settings, args)
-    except (ConfigError, ingest.IngestError, NotImplementedError) as exc:
+    except (ConfigError, ingest.IngestError, clean.CleanError, NotImplementedError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0
