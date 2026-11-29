@@ -1,0 +1,51 @@
+# Analysis settings. Every threshold the pipeline uses lives here, not in code.
+# See PROJECT_PROMPT.md §6 and §11 for the reasoning behind each value.
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  site_data: site/data
+
+filters:
+  room_type: "Entire home/apt"
+  # Active = booked at least once in the last 12 months AND not fully blocked.
+  min_number_of_reviews_ltm: 1
+  min_availability_365: 1
+  # Exclude monthly rentals: keep listings whose minimum stay is below this.
+  # 30 matches Florida's definition of a transient rental (stays under 30 days).
+  max_minimum_nights_exclusive: 30
+  # Per-market price trim, applied after the filters above.
+  price_trim_lower_pct: 1
+  price_trim_upper_pct: 99
+
+metrics:
+  occupancy_horizon_nights: 90
+  pro_host_min_listings: 5
+  # Bedroom groups for ADR. 0 bedrooms = studio, grouped with 1.
+  bedroom_bins:
+    - {label: "Studio/1", min: 0, max: 1}
+    - {label: "2", min: 2, max: 2}
+    - {label: "3", min: 3, max: 3}
+    - {label: "4+", min: 4, max: null}
+  # Equal weights by default. Keys must match the core metrics.
+  similarity_weights:
+    occupancy_proxy: 1
+    adr_usd: 1
+    revenue_per_listing_usd: 1
+    seasonality_index: 1
+    pro_host_share: 1
+
+# Sensitivity check: a Broward subset closer to a vacation-home resort market.
+# Property types are finalized in Milestone 2 after reviewing real values.
+vacation_home_lens:
+  property_types: ["Entire home", "Entire villa", "Entire townhouse", "Entire vacation home"]
+  min_bedrooms: 3
+
+# Fixed FX rates: units of local currency per 1 USD.
+# Filled in during Milestone 2 with a dated, cited source.
+fx:
+  as_of: null
+  source: null
+  rates:
+    USD: 1.0
