@@ -1,0 +1,19 @@
+id,name,room_type,property_type,bedrooms,price,price_quote_raw,availability_365,number_of_reviews_ltm,minimum_nights,calculated_host_listings_count,estimated_occupancy_l365d,last_scraped
+1,Listing 1 (trimmed: below p1),Entire home/apt,Entire home,3,$100.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",100,5,2,1,120,2026-09-26
+2,Listing 2 (kept),Entire home/apt,Entire condo,1,$200.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",50,3,1,6,90,2026-09-26
+3,"Listing 3 (kept, lens)",Entire home/apt,Entire home,4,$300.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",200,10,3,10,200,2026-09-26
+4,"Listing 4 (kept, lens)",Entire home/apt,Entire villa,5,$400.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",10,1,2,2,30,2026-09-26
+5,"Listing 5 (kept, studio)",Entire home/apt,Entire rental unit,0,$500.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",300,2,1,5,60,2026-09-26
+6,"Listing 6 (kept, not lens (2 br))",Entire home/apt,Entire townhouse,2,$600.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",120,4,2,1,100,2026-09-26
+7,"Listing 7 (kept, lens)",Entire home/apt,Entire home,3,$700.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",90,6,2,7,150,2026-09-26
+8,"Listing 8 (kept, no quote)",Entire home/apt,Entire condo,2,$800.00,,60,2,3,1,80,2026-09-26
+9,"Listing 9 (kept, lens)",Entire home/apt,Entire home,6,$900.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",30,8,2,20,250,2026-09-26
+10,Listing 10 (trimmed: above p99),Entire home/apt,Entire home,3,"$1,000.00","{""quote"": {""taxes"": null, ""currency"": ""USD""}}",40,9,2,1,180,2026-09-26
+11,Listing 11 (room_type),Private room,Private room in home,1,$80.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",200,10,1,1,100,2026-09-26
+12,Listing 12 (valid_price: blank),Entire home/apt,Entire home,2,,,0,0,2,1,0,2026-09-26
+13,Listing 13 (valid_price: zero),Entire home/apt,Entire home,2,$0.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",100,3,2,1,40,2026-09-26
+14,Listing 14 (currency_check),Entire home/apt,Entire condo,2,$250.00,"{""quote"": {""taxes"": null, ""currency"": ""EUR""}}",100,3,2,1,40,2026-09-26
+15,Listing 15 (active: no reviews),Entire home/apt,Entire condo,2,$250.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",100,0,2,1,0,2026-09-26
+16,Listing 16 (active: fully blocked),Entire home/apt,Entire condo,2,$250.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",0,3,2,1,40,2026-09-26
+17,Listing 17 (short_stay: 30-night minimum),Entire home/apt,Entire condo,2,$250.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",100,3,30,1,40,2026-09-26
+abc,Listing abc (valid_id),Entire home/apt,Entire condo,2,$250.00,"{""quote"": {""taxes"": null, ""currency"": ""USD""}}",100,3,2,1,40,2026-09-26
