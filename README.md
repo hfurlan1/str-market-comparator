@@ -6,8 +6,7 @@ Rio de Janeiro) on occupancy, nightly rates, revenue per listing, seasonality an
 share of professionally managed supply, using public [Inside Airbnb](https://insideairbnb.com)
 snapshots (CC BY 4.0).
 
-> Status: Milestone 1 (repo skeleton + ingest). Clean, analyze, publish and the
-> dashboard come next. The full brief is in `PROJECT_PROMPT.md`.
+> Status: Milestone 2 (ingest + clean). Analyze, publish and the dashboard come next. The full brief is in `PROJECT_PROMPT.md`.
 
 ## Setup
 
@@ -40,6 +39,15 @@ get rio-de-janeiro  brazil/rj/rio-de-janeiro/2026-09-22
 Ingest checks that each file is a valid gzipped CSV with the columns later stages need,
 then writes `data/raw/<slug>/manifest.json` (URL, snapshot date, how the file was obtained,
 size, SHA-256, row count). Reruns reuse the manifest when files are unchanged.
+
+## What clean does
+
+`python -m pipeline clean` keeps entire-home listings that have a valid price, at least one
+review in the last 12 months, some open nights and a minimum stay under 30 nights, then
+trims prices outside the market's 1st–99th percentile. Prices are converted to USD with
+fixed ECB rates (`config/settings.yaml`, each with its date and source); the original
+currency is kept. Every step's row counts and drop reason go to `data/processed/run_log.json`.
+Outputs: `data/interim/<slug>_listings.parquet` and `<slug>_calendar.parquet`.
 
 ## Run
 

@@ -185,3 +185,11 @@ Then stop and wait for my go-ahead.
    - **Approved:** bedroom bins studio/1, 2, 3, 4+.
 
 **Column mapping (listings → pipeline):** `id`→listing_id · `room_type` · `property_type` · `bedrooms` · `price` (strip symbol and commas → float, local currency) · `price_quote_raw.quote.currency` (currency check) · `availability_365` · `number_of_reviews_ltm` · `minimum_nights` · `calculated_host_listings_count` · `estimated_occupancy_l365d` · `last_scraped`. **Calendar:** `listing_id` · `date` · `available` (`t`/`f`).
+
+## 12. Milestone 2 decisions (2026-11-29)
+
+- **FX rates** are ECB euro reference rates (14:10 CET) as republished by Banca d'Italia, taken from the ECB business day on or just before each snapshot: EUR 2026-09-18 (USD 1.1460 per EUR → 0.872600 EUR per USD); BRL 2026-09-22 (BRL 5.8726 and USD 1.1463 per EUR → 5.123092 BRL per USD). `settings.yaml` stores the published quotes and the code derives the USD rate, so every number traces back to a source page.
+- **Interim files are parquet**, which adds `pyarrow` as a dependency. The largest calendar has 17.6M rows, and CSV round-trips would be slow.
+- **Vacation-home lens property types:** Entire home, villa, townhouse, vacation home, cottage, bungalow, with 3+ bedrooms. That's 2,801 Broward listings.
+- **Studio/1 grouping kept.** Studios are cheaper than 1-bedroom listings in Broward ($143 vs $174 median) and Hawaii ($241 vs $316) but more expensive in Clark County ($194 vs $170). 1-bedroom listings outnumber studios 3–10× everywhere, so the combined median sits close to the 1-bedroom figure.
+- **Calendar checks on every run:** values other than t/f, unparseable dates and duplicate listing-date rows are all dropped and counted. On the 2026-09 data each count is zero. Each listing's calendar starts on its own scrape day, so analyze measures the 90-night window from each listing's first calendar date.
