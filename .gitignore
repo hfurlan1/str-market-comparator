@@ -1,0 +1,16 @@
+# Raw and intermediate data are never committed (see PROJECT_PROMPT.md §3).
+data/raw/
+data/interim/
+
+# Local backup of the original brief.
+PROJECT_PROMPT.orig.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS
+.DS_Store
