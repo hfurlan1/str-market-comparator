@@ -1,0 +1,5 @@
+id,name,room_type,property_type,bedrooms,price,availability_365,number_of_reviews_ltm,minimum_nights,calculated_host_listings_count
+1,"Beach house, ""sleeps 8""",Entire home/apt,Entire home,3,$250.00,120,4,2,1
+2,"Two-line
+description",Entire home/apt,Entire condo,1,"$1,100.00",30,0,3,6
+3,Room,Private room,Private room in home,1,$80.00,200,10,1,1
