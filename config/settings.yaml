@@ -37,15 +37,34 @@ metrics:
     pro_host_share: 1
 
 # Sensitivity check: a Broward subset closer to a vacation-home resort market.
-# Property types are finalized in Milestone 2 after reviewing real values.
+# House-type entire-home listings with 3+ bedrooms (condos and apartments excluded).
+# Types chosen from Broward's real property_type values (Milestone 2).
 vacation_home_lens:
-  property_types: ["Entire home", "Entire villa", "Entire townhouse", "Entire vacation home"]
+  property_types:
+    - Entire home
+    - Entire villa
+    - Entire townhouse
+    - Entire vacation home
+    - Entire cottage
+    - Entire bungalow
   min_bedrooms: 3
 
-# Fixed FX rates: units of local currency per 1 USD.
-# Filled in during Milestone 2 with a dated, cited source.
+# Fixed FX rates. Source values are ECB euro reference rates exactly as published
+# (units of currency per 1 EUR); the pipeline derives units of local currency per 1 USD
+# as currency_per_eur / usd_per_eur. Each date is the ECB business day on or just before
+# the market's snapshot date.
 fx:
-  as_of: null
-  source: null
+  source: "ECB euro foreign exchange reference rates (14:10 CET), as republished by Banca d'Italia"
   rates:
-    USD: 1.0
+    USD:
+      local_per_usd: 1.0
+    EUR:
+      as_of: "2026-09-18"     # Mallorca snapshot 2026-09-19 (Saturday)
+      currency_per_eur: 1.0
+      usd_per_eur: 1.1460
+      source_url: https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260918
+    BRL:
+      as_of: "2026-09-22"     # Rio de Janeiro snapshot 2026-09-22
+      currency_per_eur: 5.8726
+      usd_per_eur: 1.1463
+      source_url: https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260922
