@@ -36,6 +36,15 @@ metrics:
     seasonality_index: 1
     pro_host_share: 1
 
+# Ranges for the analyze sanity check. Values outside are flagged, not dropped.
+sanity:
+  occupancy_min: 0.05
+  occupancy_max: 0.95
+  adr_usd_min: 30
+  adr_usd_max: 1500
+  # Flag a market when the calendar proxy and the review-based estimate differ by more than this.
+  max_occupancy_gap: 0.25
+
 # Sensitivity check: a Broward subset closer to a vacation-home resort market.
 # House-type entire-home listings with 3+ bedrooms (condos and apartments excluded).
 # Types chosen from Broward's real property_type values (Milestone 2).
