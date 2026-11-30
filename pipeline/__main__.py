@@ -6,7 +6,7 @@ import logging
 import sys
 from pathlib import Path
 
-from . import clean, ingest
+from . import analyze, clean, ingest
 from .config import ConfigError, load_markets, load_settings
 from .runlog import record_stage
 
@@ -53,6 +53,31 @@ def stage_clean(markets, settings, args) -> None:
               f"calendar {cal['rows_in']:>11,} -> {cal['rows_out']:>10,}")
 
 
+def stage_analyze(markets, settings, args) -> None:
+    summary = analyze.run(markets, settings)
+    record_stage(Path(settings["paths"]["processed"]) / "run_log.json", "analyze", summary)
+    print_sanity_table(Path(settings["paths"]["processed"]), summary)
+
+
+def print_sanity_table(processed: Path, summary: dict) -> None:
+    """Side-by-side ADR and occupancy per market, plus any out-of-range flags."""
+    import pandas as pd
+    m = pd.read_csv(processed / "metrics.csv")
+    print(f"  {'market':<28}{'n':>7}{'ADR $':>8}{'occ proxy':>11}{'occ review':>12}"
+          f"{'rev proxy':>11}{'rev review':>12}{'season CV':>11}{'pro host':>10}{'similarity':>12}")
+    for _, r in m.iterrows():
+        name = r["slug"] + ("" if r["variant"] == "all" else " (3+br houses)")
+        sim = "" if pd.isna(r["similarity_score"]) else f"{r['similarity_score']:.0f}"
+        print(f"  {name:<28}{r['n_listings']:>7,}{r['adr_usd']:>8.0f}{r['occupancy_proxy']:>11.1%}"
+              f"{r['occupancy_review_based']:>12.1%}{r['revenue_per_listing_usd']:>11,.0f}"
+              f"{r['revenue_per_listing_usd_review']:>12,.0f}{r['seasonality_index']:>11.3f}"
+              f"{r['pro_host_share']:>10.1%}{sim:>12}")
+    flags = summary["sanity_flags"]
+    print("  sanity flags:" + ("" if flags else " none"))
+    for f in flags:
+        print(f"    ! {f}")
+
+
 def stage_not_built(name: str):
     def _stage(markets, settings, args) -> None:
         raise NotImplementedError(f"the '{name}' stage is not built yet")
@@ -62,7 +87,7 @@ def stage_not_built(name: str):
 HANDLERS = {
     "ingest": stage_ingest,
     "clean": stage_clean,
-    "analyze": stage_not_built("analyze"),
+    "analyze": stage_analyze,
     "publish": stage_not_built("publish"),
 }
 
