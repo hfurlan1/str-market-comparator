@@ -1,0 +1,95 @@
+{
+ "bins": [
+  "Studio/1",
+  "2",
+  "3",
+  "4+"
+ ],
+ "series": [
+  {
+   "slug": "broward-county",
+   "display_name": "Broward County, FL",
+   "role": "baseline",
+   "adr_usd": [
+    165.5,
+    263.0,
+    363.67,
+    514.77
+   ],
+   "n_listings": [
+    4213,
+    2576,
+    1799,
+    1316
+   ]
+  },
+  {
+   "slug": "clark-county",
+   "display_name": "Clark County, NV",
+   "role": "us_comparison",
+   "adr_usd": [
+    177.175,
+    230.715,
+    301.0,
+    403.1
+   ],
+   "n_listings": [
+    2428,
+    1274,
+    1227,
+    2054
+   ]
+  },
+  {
+   "slug": "hawaii",
+   "display_name": "Hawaii",
+   "role": "us_comparison",
+   "adr_usd": [
+    295.0,
+    447.33,
+    634.4,
+    1062.25
+   ],
+   "n_listings": [
+    10362,
+    6125,
+    2249,
+    914
+   ]
+  },
+  {
+   "slug": "mallorca",
+   "display_name": "Mallorca, Spain",
+   "role": "international",
+   "adr_usd": [
+    201.9825,
+    269.31,
+    365.574,
+    595.96584
+   ],
+   "n_listings": [
+    717,
+    1479,
+    2391,
+    2274
+   ]
+  },
+  {
+   "slug": "rio-de-janeiro",
+   "display_name": "Rio de Janeiro, Brazil",
+   "role": "international",
+   "adr_usd": [
+    75.097231,
+    117.783369,
+    180.555035,
+    305.93538
+   ],
+   "n_listings": [
+    17476,
+    6810,
+    2225,
+    456
+   ]
+  }
+ ]
+}

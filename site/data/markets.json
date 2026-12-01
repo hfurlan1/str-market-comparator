@@ -1,0 +1,200 @@
+{
+ "baseline": "broward-county",
+ "markets": [
+  {
+   "slug": "broward-county",
+   "display_name": "Broward County, FL",
+   "role": "baseline",
+   "currency": "USD",
+   "snapshot_date": "2026-09-22",
+   "currency_note": "Prices listed in USD.",
+   "metrics": {
+    "n_listings": 9909,
+    "occupancy_review_based": 0.253857,
+    "occupancy_proxy": 0.278566,
+    "adr_usd": 247.5,
+    "revenue_per_listing_usd": 22932.826975,
+    "revenue_per_listing_usd_calendar": 25164.961651,
+    "seasonality_index": 0.187381,
+    "pro_host_share": 0.55495,
+    "seasonality_listings": 6782,
+    "reviews_in_seasonality_window": 127384
+   },
+   "vs_baseline": null,
+   "similarity_score": 100.0,
+   "rank": 1
+  },
+  {
+   "slug": "clark-county",
+   "display_name": "Clark County, NV",
+   "role": "us_comparison",
+   "currency": "USD",
+   "snapshot_date": "2026-09-20",
+   "currency_note": "Prices listed in USD.",
+   "metrics": {
+    "n_listings": 6984,
+    "occupancy_review_based": 0.294507,
+    "occupancy_proxy": 0.32622,
+    "adr_usd": 259.885,
+    "revenue_per_listing_usd": 27936.37231,
+    "revenue_per_listing_usd_calendar": 30944.608579,
+    "seasonality_index": 0.143888,
+    "pro_host_share": 0.534221,
+    "seasonality_listings": 5221,
+    "reviews_in_seasonality_window": 115793
+   },
+   "vs_baseline": {
+    "adr_usd": {
+     "value": 5.004040404040411,
+     "unit": "%"
+    },
+    "occupancy_review_based": {
+     "value": 4.065000000000002,
+     "unit": "pts"
+    },
+    "revenue_per_listing_usd": {
+     "value": 21.818266629118877,
+     "unit": "%"
+    },
+    "pro_host_share": {
+     "value": -2.072900000000011,
+     "unit": "pts"
+    }
+   },
+   "similarity_score": 62.001547,
+   "rank": 2
+  },
+  {
+   "slug": "hawaii",
+   "display_name": "Hawaii",
+   "role": "us_comparison",
+   "currency": "USD",
+   "snapshot_date": "2026-09-17",
+   "currency_note": "Prices listed in USD.",
+   "metrics": {
+    "n_listings": 19676,
+    "occupancy_review_based": 0.223456,
+    "occupancy_proxy": 0.467745,
+    "adr_usd": 373.77,
+    "revenue_per_listing_usd": 30485.183461,
+    "revenue_per_listing_usd_calendar": 63812.636979,
+    "seasonality_index": 0.061199,
+    "pro_host_share": 0.634783,
+    "seasonality_listings": 15889,
+    "reviews_in_seasonality_window": 241868
+   },
+   "vs_baseline": {
+    "adr_usd": {
+     "value": 51.01818181818181,
+     "unit": "%"
+    },
+    "occupancy_review_based": {
+     "value": -3.040100000000001,
+     "unit": "pts"
+    },
+    "revenue_per_listing_usd": {
+     "value": 32.93251413893772,
+     "unit": "%"
+    },
+    "pro_host_share": {
+     "value": 7.983299999999993,
+     "unit": "pts"
+    }
+   },
+   "similarity_score": 39.023063,
+   "rank": 3
+  },
+  {
+   "slug": "mallorca",
+   "display_name": "Mallorca, Spain",
+   "role": "international",
+   "currency": "EUR",
+   "snapshot_date": "2026-09-19",
+   "currency_note": "Prices listed in EUR, converted at 1 USD = 0.8726 EUR (ECB reference rate, 2026-09-18).",
+   "metrics": {
+    "n_listings": 6864,
+    "occupancy_review_based": 0.173853,
+    "occupancy_proxy": 0.546436,
+    "adr_usd": 374.36382,
+    "revenue_per_listing_usd": 23755.795055,
+    "revenue_per_listing_usd_calendar": 74666.474846,
+    "seasonality_index": 0.593012,
+    "pro_host_share": 0.556381,
+    "seasonality_listings": 5887,
+    "reviews_in_seasonality_window": 56220
+   },
+   "vs_baseline": {
+    "adr_usd": {
+     "value": 51.25810909090909,
+     "unit": "%"
+    },
+    "occupancy_review_based": {
+     "value": -8.000399999999999,
+     "unit": "pts"
+    },
+    "revenue_per_listing_usd": {
+     "value": 3.5886028394892078,
+     "unit": "%"
+    },
+    "pro_host_share": {
+     "value": 0.143099999999996,
+     "unit": "pts"
+    }
+   },
+   "similarity_score": 3.390313,
+   "rank": 4
+  },
+  {
+   "slug": "rio-de-janeiro",
+   "display_name": "Rio de Janeiro, Brazil",
+   "role": "international",
+   "currency": "BRL",
+   "snapshot_date": "2026-09-22",
+   "currency_note": "Prices listed in BRL, converted at 1 USD = 5.1231 BRL (ECB reference rate, 2026-09-22).",
+   "metrics": {
+    "n_listings": 26977,
+    "occupancy_review_based": 0.246566,
+    "occupancy_proxy": 0.326072,
+    "adr_usd": 88.423169,
+    "revenue_per_listing_usd": 7957.786902,
+    "revenue_per_listing_usd_calendar": 10523.796714,
+    "seasonality_index": 0.134724,
+    "pro_host_share": 0.335434,
+    "seasonality_listings": 16319,
+    "reviews_in_seasonality_window": 298449
+   },
+   "vs_baseline": {
+    "adr_usd": {
+     "value": -64.27346707070707,
+     "unit": "%"
+    },
+    "occupancy_review_based": {
+     "value": -0.7290999999999992,
+     "unit": "pts"
+    },
+    "revenue_per_listing_usd": {
+     "value": -65.29958164043576,
+     "unit": "%"
+    },
+    "pro_host_share": {
+     "value": -21.951600000000006,
+     "unit": "pts"
+    }
+   },
+   "similarity_score": 0.0,
+   "rank": 5
+  }
+ ],
+ "baseline_vacation_home_lens": {
+  "n_listings": 2801,
+  "occupancy_review_based": 0.289139,
+  "occupancy_proxy": 0.298032,
+  "adr_usd": 422.67,
+  "revenue_per_listing_usd": 44606.850418,
+  "revenue_per_listing_usd_calendar": 45978.821913,
+  "seasonality_index": 0.17585,
+  "pro_host_share": 0.389147,
+  "seasonality_listings": 1925,
+  "reviews_in_seasonality_window": 38535
+ }
+}

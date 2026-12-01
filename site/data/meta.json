@@ -1,0 +1,476 @@
+{
+ "schema_version": 1,
+ "build_date": "2026-12-01T18:48:19+00:00",
+ "snapshots": [
+  {
+   "slug": "broward-county",
+   "display_name": "Broward County, FL",
+   "snapshot_date": "2026-09-22"
+  },
+  {
+   "slug": "clark-county",
+   "display_name": "Clark County, NV",
+   "snapshot_date": "2026-09-20"
+  },
+  {
+   "slug": "hawaii",
+   "display_name": "Hawaii",
+   "snapshot_date": "2026-09-17"
+  },
+  {
+   "slug": "mallorca",
+   "display_name": "Mallorca, Spain",
+   "snapshot_date": "2026-09-19"
+  },
+  {
+   "slug": "rio-de-janeiro",
+   "display_name": "Rio de Janeiro, Brazil",
+   "snapshot_date": "2026-09-22"
+  }
+ ],
+ "filters": {
+  "room_type": "Entire home/apt",
+  "min_number_of_reviews_ltm": 1,
+  "min_availability_365": 1,
+  "max_minimum_nights_exclusive": 30,
+  "price_trim_lower_pct": 1,
+  "price_trim_upper_pct": 99
+ },
+ "metric_settings": {
+  "occupancy_horizon_nights": 90,
+  "pro_host_min_listings": 5,
+  "similarity_weights": {
+   "occupancy_review_based": 1,
+   "adr_usd": 1,
+   "revenue_per_listing_usd": 1,
+   "seasonality_index": 1,
+   "pro_host_share": 1
+  }
+ },
+ "vacation_home_lens": {
+  "property_types": [
+   "Entire home",
+   "Entire villa",
+   "Entire townhouse",
+   "Entire vacation home",
+   "Entire cottage",
+   "Entire bungalow"
+  ],
+  "min_bedrooms": 3
+ },
+ "fx": {
+  "source": "ECB euro foreign exchange reference rates (14:10 CET), as republished by Banca d'Italia",
+  "rates": {
+   "USD": {
+    "local_per_usd": 1.0
+   },
+   "EUR": {
+    "local_per_usd": 0.8726003490401397,
+    "as_of": "2026-09-18",
+    "currency_per_eur": 1.0,
+    "usd_per_eur": 1.146,
+    "source_url": "https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260918"
+   },
+   "BRL": {
+    "local_per_usd": 5.123091686295036,
+    "as_of": "2026-09-22",
+    "currency_per_eur": 5.8726,
+    "usd_per_eur": 1.1463,
+    "source_url": "https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260922"
+   }
+  }
+ },
+ "row_counts": [
+  {
+   "slug": "broward-county",
+   "display_name": "Broward County, FL",
+   "listings_raw": 17630,
+   "steps": [
+    {
+     "step": "valid_id",
+     "reason": "listing id missing or not numeric",
+     "dropped": 0,
+     "rows_out": 17630
+    },
+    {
+     "step": "room_type",
+     "reason": "room_type is not 'Entire home/apt'",
+     "dropped": 2810,
+     "rows_out": 14820
+    },
+    {
+     "step": "valid_price",
+     "reason": "price blank, unparseable or not positive (listing not bookable)",
+     "dropped": 1022,
+     "rows_out": 13798
+    },
+    {
+     "step": "currency_check",
+     "reason": "price quote currency is not USD",
+     "dropped": 0,
+     "rows_out": 13798
+    },
+    {
+     "step": "active",
+     "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+     "dropped": 3524,
+     "rows_out": 10274
+    },
+    {
+     "step": "short_stay",
+     "reason": "minimum_nights is 30 or more (monthly rental)",
+     "dropped": 165,
+     "rows_out": 10109
+    },
+    {
+     "step": "price_trim",
+     "reason": "price outside the market's p1–p99 range [85.00, 1328.25] USD",
+     "dropped": 200,
+     "rows_out": 9909
+    }
+   ],
+   "listings_kept": 9909,
+   "calendar_nights": 3616792,
+   "reviews_kept": 568035
+  },
+  {
+   "slug": "clark-county",
+   "display_name": "Clark County, NV",
+   "listings_raw": 20651,
+   "steps": [
+    {
+     "step": "valid_id",
+     "reason": "listing id missing or not numeric",
+     "dropped": 0,
+     "rows_out": 20651
+    },
+    {
+     "step": "room_type",
+     "reason": "room_type is not 'Entire home/apt'",
+     "dropped": 6347,
+     "rows_out": 14304
+    },
+    {
+     "step": "valid_price",
+     "reason": "price blank, unparseable or not positive (listing not bookable)",
+     "dropped": 1875,
+     "rows_out": 12429
+    },
+    {
+     "step": "currency_check",
+     "reason": "price quote currency is not USD",
+     "dropped": 0,
+     "rows_out": 12429
+    },
+    {
+     "step": "active",
+     "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+     "dropped": 4398,
+     "rows_out": 8031
+    },
+    {
+     "step": "short_stay",
+     "reason": "minimum_nights is 30 or more (monthly rental)",
+     "dropped": 903,
+     "rows_out": 7128
+    },
+    {
+     "step": "price_trim",
+     "reason": "price outside the market's p1–p99 range [79.03, 1499.07] USD",
+     "dropped": 144,
+     "rows_out": 6984
+    }
+   ],
+   "listings_kept": 6984,
+   "calendar_nights": 2549161,
+   "reviews_kept": 544614
+  },
+  {
+   "slug": "hawaii",
+   "display_name": "Hawaii",
+   "listings_raw": 38779,
+   "steps": [
+    {
+     "step": "valid_id",
+     "reason": "listing id missing or not numeric",
+     "dropped": 0,
+     "rows_out": 38779
+    },
+    {
+     "step": "room_type",
+     "reason": "room_type is not 'Entire home/apt'",
+     "dropped": 4539,
+     "rows_out": 34240
+    },
+    {
+     "step": "valid_price",
+     "reason": "price blank, unparseable or not positive (listing not bookable)",
+     "dropped": 3123,
+     "rows_out": 31117
+    },
+    {
+     "step": "currency_check",
+     "reason": "price quote currency is not USD",
+     "dropped": 0,
+     "rows_out": 31117
+    },
+    {
+     "step": "active",
+     "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+     "dropped": 10277,
+     "rows_out": 20840
+    },
+    {
+     "step": "short_stay",
+     "reason": "minimum_nights is 30 or more (monthly rental)",
+     "dropped": 762,
+     "rows_out": 20078
+    },
+    {
+     "step": "price_trim",
+     "reason": "price outside the market's p1–p99 range [115.64, 2617.89] USD",
+     "dropped": 402,
+     "rows_out": 19676
+    }
+   ],
+   "listings_kept": 19676,
+   "calendar_nights": 7181745,
+   "reviews_kept": 1322262
+  },
+  {
+   "slug": "mallorca",
+   "display_name": "Mallorca, Spain",
+   "listings_raw": 14901,
+   "steps": [
+    {
+     "step": "valid_id",
+     "reason": "listing id missing or not numeric",
+     "dropped": 0,
+     "rows_out": 14901
+    },
+    {
+     "step": "room_type",
+     "reason": "room_type is not 'Entire home/apt'",
+     "dropped": 960,
+     "rows_out": 13941
+    },
+    {
+     "step": "valid_price",
+     "reason": "price blank, unparseable or not positive (listing not bookable)",
+     "dropped": 3716,
+     "rows_out": 10225
+    },
+    {
+     "step": "currency_check",
+     "reason": "price quote currency is not EUR",
+     "dropped": 0,
+     "rows_out": 10225
+    },
+    {
+     "step": "active",
+     "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+     "dropped": 2946,
+     "rows_out": 7279
+    },
+    {
+     "step": "short_stay",
+     "reason": "minimum_nights is 30 or more (monthly rental)",
+     "dropped": 273,
+     "rows_out": 7006
+    },
+    {
+     "step": "price_trim",
+     "reason": "price outside the market's p1–p99 range [95.13, 3187.70] EUR",
+     "dropped": 142,
+     "rows_out": 6864
+    }
+   ],
+   "listings_kept": 6864,
+   "calendar_nights": 2505360,
+   "reviews_kept": 304426
+  },
+  {
+   "slug": "rio-de-janeiro",
+   "display_name": "Rio de Janeiro, Brazil",
+   "listings_raw": 48247,
+   "steps": [
+    {
+     "step": "valid_id",
+     "reason": "listing id missing or not numeric",
+     "dropped": 0,
+     "rows_out": 48247
+    },
+    {
+     "step": "room_type",
+     "reason": "room_type is not 'Entire home/apt'",
+     "dropped": 8913,
+     "rows_out": 39334
+    },
+    {
+     "step": "valid_price",
+     "reason": "price blank, unparseable or not positive (listing not bookable)",
+     "dropped": 3186,
+     "rows_out": 36148
+    },
+    {
+     "step": "currency_check",
+     "reason": "price quote currency is not BRL",
+     "dropped": 0,
+     "rows_out": 36148
+    },
+    {
+     "step": "active",
+     "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+     "dropped": 8537,
+     "rows_out": 27611
+    },
+    {
+     "step": "short_stay",
+     "reason": "minimum_nights is 30 or more (monthly rental)",
+     "dropped": 83,
+     "rows_out": 27528
+    },
+    {
+     "step": "price_trim",
+     "reason": "price outside the market's p1–p99 range [150.00, 3617.91] BRL",
+     "dropped": 551,
+     "rows_out": 26977
+    }
+   ],
+   "listings_kept": 26977,
+   "calendar_nights": 9846605,
+   "reviews_kept": 1175335
+  }
+ ],
+ "sanity_flags": [
+  "mallorca: calendar proxy and review-based occupancy differ by +37 points"
+ ],
+ "calendar_diagnostics": {
+  "broward-county": {
+   "blocked_share_by_nights_ahead": {
+    "0-29": 0.358,
+    "30-59": 0.2536,
+    "60-89": 0.2241,
+    "90-179": 0.3198,
+    "180-269": 0.2176,
+    "270+": 0.3053
+   },
+   "share_listings_blocked_to_end_for_90_plus_nights": 0.27,
+   "blocked_share_by_month": {
+    "Jan": 0.2925,
+    "Feb": 0.362,
+    "Mar": 0.2781,
+    "Apr": 0.2257,
+    "May": 0.2003,
+    "Jun": 0.2291,
+    "Jul": 0.3015,
+    "Aug": 0.3028,
+    "Sep": 0.3484,
+    "Oct": 0.3215,
+    "Nov": 0.2474,
+    "Dec": 0.2643
+   }
+  },
+  "clark-county": {
+   "blocked_share_by_nights_ahead": {
+    "0-29": 0.4352,
+    "30-59": 0.3067,
+    "60-89": 0.2368,
+    "90-179": 0.2604,
+    "180-269": 0.3294,
+    "270+": 0.5032
+   },
+   "share_listings_blocked_to_end_for_90_plus_nights": 0.4379,
+   "blocked_share_by_month": {
+    "Jan": 0.2598,
+    "Feb": 0.2483,
+    "Mar": 0.269,
+    "Apr": 0.3083,
+    "May": 0.3646,
+    "Jun": 0.3727,
+    "Jul": 0.4889,
+    "Aug": 0.5148,
+    "Sep": 0.5201,
+    "Oct": 0.39,
+    "Nov": 0.2786,
+    "Dec": 0.2579
+   }
+  },
+  "hawaii": {
+   "blocked_share_by_nights_ahead": {
+    "0-29": 0.5691,
+    "30-59": 0.4501,
+    "60-89": 0.384,
+    "90-179": 0.4184,
+    "180-269": 0.2505,
+    "270+": 0.2587
+   },
+   "share_listings_blocked_to_end_for_90_plus_nights": 0.188,
+   "blocked_share_by_month": {
+    "Jan": 0.4327,
+    "Feb": 0.4199,
+    "Mar": 0.3126,
+    "Apr": 0.254,
+    "May": 0.2248,
+    "Jun": 0.2554,
+    "Jul": 0.2652,
+    "Aug": 0.2426,
+    "Sep": 0.3862,
+    "Oct": 0.5141,
+    "Nov": 0.4314,
+    "Dec": 0.4372
+   }
+  },
+  "mallorca": {
+   "blocked_share_by_nights_ahead": {
+    "0-29": 0.6928,
+    "30-59": 0.4755,
+    "60-89": 0.471,
+    "90-179": 0.5317,
+    "180-269": 0.4075,
+    "270+": 0.4297
+   },
+   "share_listings_blocked_to_end_for_90_plus_nights": 0.237,
+   "blocked_share_by_month": {
+    "Jan": 0.5466,
+    "Feb": 0.5393,
+    "Mar": 0.4698,
+    "Apr": 0.3646,
+    "May": 0.4176,
+    "Jun": 0.4236,
+    "Jul": 0.4472,
+    "Aug": 0.448,
+    "Sep": 0.5289,
+    "Oct": 0.5839,
+    "Nov": 0.4547,
+    "Dec": 0.515
+   }
+  },
+  "rio-de-janeiro": {
+   "blocked_share_by_nights_ahead": {
+    "0-29": 0.4274,
+    "30-59": 0.2954,
+    "60-89": 0.2554,
+    "90-179": 0.4379,
+    "180-269": 0.5032,
+    "270+": 0.6346
+   },
+   "share_listings_blocked_to_end_for_90_plus_nights": 0.6019,
+   "blocked_share_by_month": {
+    "Jan": 0.4318,
+    "Feb": 0.4676,
+    "Mar": 0.4062,
+    "Apr": 0.5052,
+    "May": 0.5052,
+    "Jun": 0.5349,
+    "Jul": 0.6331,
+    "Aug": 0.6345,
+    "Sep": 0.6264,
+    "Oct": 0.3778,
+    "Nov": 0.2861,
+    "Dec": 0.3231
+   }
+  }
+ },
+ "review_occupancy_note": "Inside Airbnb caps estimated_occupancy_l365d at 255 nights (70%)"
+}

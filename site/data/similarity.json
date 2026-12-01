@@ -1,0 +1,193 @@
+{
+ "baseline": "broward-county",
+ "core_metrics": [
+  "occupancy_review_based",
+  "adr_usd",
+  "revenue_per_listing_usd",
+  "seasonality_index",
+  "pro_host_share"
+ ],
+ "weights": {
+  "occupancy_review_based": 1,
+  "adr_usd": 1,
+  "revenue_per_listing_usd": 1,
+  "seasonality_index": 1,
+  "pro_host_share": 1
+ },
+ "by_baseline": {
+  "all": [
+   {
+    "slug": "broward-county",
+    "display_name": "Broward County, FL",
+    "similarity_score": 100.0,
+    "rank": 1,
+    "distance": 0.0,
+    "z_gaps": {
+     "occupancy_review_based": 0.0,
+     "adr_usd": 0.0,
+     "revenue_per_listing_usd": 0.0,
+     "seasonality_index": 0.0,
+     "pro_host_share": 0.0
+    }
+   },
+   {
+    "slug": "clark-county",
+    "display_name": "Clark County, NV",
+    "similarity_score": 62.001547,
+    "rank": 2,
+    "distance": 0.560669,
+    "z_gaps": {
+     "occupancy_review_based": 1.026356,
+     "adr_usd": 0.117839,
+     "revenue_per_listing_usd": 0.639076,
+     "seasonality_index": -0.230252,
+     "pro_host_share": -0.207419
+    }
+   },
+   {
+    "slug": "hawaii",
+    "display_name": "Hawaii",
+    "similarity_score": 39.023063,
+    "rank": 3,
+    "distance": 0.899718,
+    "z_gaps": {
+     "occupancy_review_based": -0.767595,
+     "adr_usd": 1.201413,
+     "revenue_per_listing_usd": 0.964622,
+     "seasonality_index": -0.668007,
+     "pro_host_share": 0.798834
+    }
+   },
+   {
+    "slug": "mallorca",
+    "display_name": "Mallorca, Spain",
+    "similarity_score": 3.390313,
+    "rank": 4,
+    "distance": 1.425481,
+    "z_gaps": {
+     "occupancy_review_based": -2.019989,
+     "adr_usd": 1.207063,
+     "revenue_per_listing_usd": 0.105113,
+     "seasonality_index": 2.147409,
+     "pro_host_share": 0.01432
+    }
+   },
+   {
+    "slug": "rio-de-janeiro",
+    "display_name": "Rio de Janeiro, Brazil",
+    "similarity_score": 0.0,
+    "rank": 5,
+    "distance": 1.475505,
+    "z_gaps": {
+     "occupancy_review_based": -0.184091,
+     "adr_usd": -1.513558,
+     "revenue_per_listing_usd": -1.912681,
+     "seasonality_index": -0.278768,
+     "pro_host_share": -2.196535
+    }
+   }
+  ],
+  "vacation_home_lens": [
+   {
+    "slug": "broward-county",
+    "display_name": "Broward County, FL",
+    "similarity_score": 100.0,
+    "rank": 1,
+    "distance": 0.0,
+    "z_gaps": {
+     "occupancy_review_based": 0.0,
+     "adr_usd": 0.0,
+     "revenue_per_listing_usd": 0.0,
+     "seasonality_index": 0.0,
+     "pro_host_share": 0.0
+    }
+   },
+   {
+    "slug": "clark-county",
+    "display_name": "Clark County, NV",
+    "similarity_score": 45.151688,
+    "rank": 2,
+    "distance": 1.056915,
+    "z_gaps": {
+     "occupancy_review_based": 0.120472,
+     "adr_usd": -1.353529,
+     "revenue_per_listing_usd": -1.412811,
+     "seasonality_index": -0.168755,
+     "pro_host_share": 1.309302
+    }
+   },
+   {
+    "slug": "hawaii",
+    "display_name": "Hawaii",
+    "similarity_score": 30.175728,
+    "rank": 3,
+    "distance": 1.345498,
+    "z_gaps": {
+     "occupancy_review_based": -1.474163,
+     "adr_usd": -0.406595,
+     "revenue_per_listing_usd": -1.196801,
+     "seasonality_index": -0.605347,
+     "pro_host_share": 2.216883
+    }
+   },
+   {
+    "slug": "mallorca",
+    "display_name": "Mallorca, Spain",
+    "similarity_score": 4.007122,
+    "rank": 4,
+    "distance": 1.849761,
+    "z_gaps": {
+     "occupancy_review_based": -2.58741,
+     "adr_usd": -0.401658,
+     "revenue_per_listing_usd": -1.767112,
+     "seasonality_index": 2.202588,
+     "pro_host_share": 1.509298
+    }
+   },
+   {
+    "slug": "rio-de-janeiro",
+    "display_name": "Rio de Janeiro, Brazil",
+    "similarity_score": 0.0,
+    "rank": 5,
+    "distance": 1.926977,
+    "z_gaps": {
+     "occupancy_review_based": -0.955488,
+     "adr_usd": -2.779205,
+     "revenue_per_listing_usd": -3.105982,
+     "seasonality_index": -0.217143,
+     "pro_host_share": -0.484761
+    }
+   }
+  ]
+ },
+ "leave_one_out": [
+  {
+   "dropped": "clark-county",
+   "ranking": "hawaii > rio-de-janeiro > mallorca",
+   "same_order_as_full": false
+  },
+  {
+   "dropped": "hawaii",
+   "ranking": "clark-county > mallorca > rio-de-janeiro",
+   "same_order_as_full": true
+  },
+  {
+   "dropped": "mallorca",
+   "ranking": "clark-county > rio-de-janeiro > hawaii",
+   "same_order_as_full": false
+  },
+  {
+   "dropped": "rio-de-janeiro",
+   "ranking": "clark-county > mallorca > hawaii",
+   "same_order_as_full": false
+  }
+ ],
+ "most_similar": "clark-county",
+ "least_similar": null,
+ "full_order": [
+  "clark-county",
+  "hawaii",
+  "mallorca",
+  "rio-de-janeiro"
+ ]
+}
