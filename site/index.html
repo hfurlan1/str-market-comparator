@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can the Orlando Vacation-Home Model Travel?</title>
+  <meta name="description" content="Comparing a Florida short-term-rental market with Clark County, Hawaii, Mallorca and Rio de Janeiro using public Inside Airbnb data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <p class="kicker">Short-term rental markets · Inside Airbnb data</p>
+      <h1>Can the Orlando Vacation-Home Model Travel?</h1>
+      <p class="dek">How Florida's vacation-rental market compares with four other tourist markets on occupancy, prices, revenue, seasonality and professional management.</p>
+      <p class="byline"><span id="snapshot-line">Loading data…</span> · <a href="#method">Method &amp; limits</a></p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div id="load-error" class="notice" hidden></div>
+
+    <section id="answer" aria-labelledby="answer-h">
+      <h2 id="answer-h">The answer first</h2>
+      <p id="takeaway" class="lede"></p>
+      <figure class="chart-figure">
+        <figcaption>
+          <span class="fig-title">Similarity to Florida</span>
+          <span class="fig-sub">0–100 · 100 = Broward County, 0 = the least similar market compared</span>
+        </figcaption>
+        <div class="chart-box chart-short"><canvas id="similarity-chart" role="img"></canvas></div>
+        <p class="fig-note" id="similarity-note"></p>
+      </figure>
+
+      <details class="drivers">
+        <summary>What drives the gap?</summary>
+        <p class="small">Each cell shows how far a market sits from Broward on one metric, in standard deviations across the five markets. Larger numbers push the similarity score down.</p>
+        <div class="table-scroll"><table id="drivers-table" class="data-table"></table></div>
+      </details>
+    </section>
+
+    <section id="markets" aria-labelledby="markets-h">
+      <h2 id="markets-h">Market by market</h2>
+      <p class="section-intro">Headline numbers for entire-home listings. Arrows show the gap from Broward County, in percent for dollar values and in percentage points for shares.</p>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-h">
+      <h2 id="compare-h">Compare a metric</h2>
+      <div class="control">
+        <label for="metric-select">Metric</label>
+        <select id="metric-select"></select>
+      </div>
+      <figure class="chart-figure">
+        <figcaption>
+          <span class="fig-title" id="compare-title"></span>
+          <span class="fig-sub" id="compare-sub"></span>
+        </figcaption>
+        <div class="chart-box chart-short"><canvas id="compare-chart" role="img"></canvas></div>
+      </figure>
+    </section>
+
+    <section id="seasonality" aria-labelledby="season-h">
+      <h2 id="season-h">When guests come</h2>
+      <p class="section-intro" id="season-intro"></p>
+      <figure class="chart-figure">
+        <figcaption>
+          <span class="fig-title">Share of the year's reviews by month</span>
+          <span class="fig-sub">Reviews follow stays, so this is a proxy for when guests visit · 8.3% = an even year</span>
+        </figcaption>
+        <div class="chart-box chart-tall"><canvas id="season-chart" role="img"></canvas></div>
+        <details class="table-toggle"><summary>Show data table</summary><div class="table-scroll"><table id="season-table" class="data-table"></table></div></details>
+      </figure>
+    </section>
+
+    <section id="size" aria-labelledby="size-h">
+      <h2 id="size-h">Price by size</h2>
+      <p class="section-intro" id="size-intro"></p>
+      <figure class="chart-figure">
+        <figcaption>
+          <span class="fig-title">Median nightly price by bedrooms</span>
+          <span class="fig-sub">USD · late-September price quotes</span>
+        </figcaption>
+        <div class="chart-box chart-tall"><canvas id="size-chart" role="img"></canvas></div>
+        <details class="table-toggle"><summary>Show data table</summary><div class="table-scroll"><table id="size-table" class="data-table"></table></div></details>
+      </figure>
+    </section>
+
+    <section id="method" aria-labelledby="method-h" class="method">
+      <h2 id="method-h">Method &amp; limits</h2>
+      <div id="method-body"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Data: <a href="https://insideairbnb.com/get-the-data/">Inside Airbnb</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span id="footer-snapshots"></span></p>
+      <p>Built by Henrique Furlan for AI Agent Programming, New College of Florida · <a href="https://github.com/hfurlan1/str-market-comparator">Source code on GitHub</a> · <span id="build-date"></span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"
+          integrity="sha384-4W8gMhOYqk0FPg9sAMkb3g/P2fXtzbUyDUUgMlA1EEig8z/U/13EYUjErc1H382b"
+          crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
