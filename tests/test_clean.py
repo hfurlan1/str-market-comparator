@@ -27,6 +27,7 @@ def make_market(currency="USD"):
     return Market(slug="fixture", display_name="Fixture", role="baseline", currency=currency,
                   snapshot_url_listings="https://x.test/2026-09-22/l.csv.gz",
                   snapshot_url_calendar="https://x.test/2026-09-22/c.csv.gz",
+                  snapshot_url_reviews="https://x.test/2026-09-22/r.csv.gz",
                   snapshot_date="2026-09-22")
 
 
@@ -166,11 +167,31 @@ def test_calendar_duplicate_dates_dropped(tmp_path):
     assert cal["blocked"].tolist() == [True, False]  # first occurrence kept
 
 
+# ---------- reviews ----------
+
+def test_reviews_restricted_and_private_columns_never_read(tmp_path):
+    path = tmp_path / "reviews.csv.gz"
+    with gzip.open(path, "wt") as fh:
+        fh.write("listing_id,id,date,reviewer_id,reviewer_name,comments\n"
+                 '2,1,2026-05-01,9,Ana,"multi\nline, comment"\n'
+                 "3,2,2026-06-15,9,Ben,ok\n"
+                 "3,3,bad-date,9,Ben,ok\n"
+                 "11,4,2026-06-20,9,Caio,dropped listing\n")
+    reviews, stats = clean.clean_reviews(path, pd.Series([2, 3]))
+    assert list(reviews.columns) == ["listing_id", "date"]
+    assert reviews["listing_id"].tolist() == [2, 3]
+    assert stats == {"rows_in": 4, "rows_out": 2, "dropped_not_retained_listing": 1,
+                     "dropped_bad_date": 1, "listings_with_reviews": 2,
+                     "date_min": "2026-05-01", "date_max": "2026-06-15"}
+
+
 # ---------- whole market, end to end on the fixture ----------
 
 def test_clean_market_writes_parquet(settings, tmp_path):
     raw_dir = tmp_path / "raw" / "fixture"
     raw_dir.mkdir(parents=True)
+    with gzip.open(raw_dir / "reviews.csv.gz", "wt") as fh:
+        fh.write("listing_id,id,date,reviewer_id,reviewer_name,comments\n2,1,2026-05-01,9,A,x\n")
     for name in ("listings", "calendar"):
         with open(FIX / f"{name}.csv", "rb") as src, gzip.open(raw_dir / f"{name}.csv.gz", "wb") as dst:
             shutil.copyfileobj(src, dst)
@@ -182,3 +203,5 @@ def test_clean_market_writes_parquet(settings, tmp_path):
     assert entry["vacation_home_lens_rows"] == 4
     # Listing 11 is dropped from listings, so its calendar row goes too.
     assert set(calendar["listing_id"]) == {2, 3}
+    reviews = pd.read_parquet(tmp_path / "interim" / "fixture_reviews.parquet")
+    assert reviews["listing_id"].tolist() == [2] and entry["reviews"]["rows_out"] == 1

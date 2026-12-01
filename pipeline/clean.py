@@ -36,6 +36,8 @@ LISTING_COLUMNS = {
 # Optional: missing columns become empty and are noted in the log instead of failing.
 OPTIONAL_LISTING_COLUMNS = {"price_quote_raw", "estimated_occupancy_l365d", "last_scraped"}
 CALENDAR_COLUMNS = {"listing_id": "listing_id", "date": "date", "available": "available"}
+# Reviews also hold reviewer names and comment text; only these two columns are ever read.
+REVIEW_COLUMNS = {"listing_id": "listing_id", "date": "date"}
 CALENDAR_CHUNK_ROWS = 2_000_000
 
 LISTINGS_OUT = [
@@ -251,6 +253,43 @@ def clean_calendar(path: Path, keep_ids: pd.Series) -> tuple[pd.DataFrame, dict]
     return cal, stats
 
 
+# ---------- reviews ----------
+
+def clean_reviews(path: Path, keep_ids: pd.Series) -> tuple[pd.DataFrame, dict]:
+    """Review dates for retained listings (one row per review). Used for seasonality.
+
+    Reads only listing_id and date, so reviewer names and comments never enter the pipeline.
+    """
+    header = pd.read_csv(path, nrows=0).columns
+    missing = [c for c in REVIEW_COLUMNS if c not in header]
+    if missing:
+        raise CleanError(f"{path}: missing columns {missing}")
+    ids = set(int(i) for i in keep_ids)
+    rows_in = bad_date = 0
+    parts = []
+    for chunk in pd.read_csv(path, usecols=list(REVIEW_COLUMNS), chunksize=CALENDAR_CHUNK_ROWS,
+                             dtype={"listing_id": "int64", "date": "string"}):
+        rows_in += len(chunk)
+        chunk = chunk[chunk["listing_id"].isin(ids)]
+        dates = pd.to_datetime(chunk["date"], format="%Y-%m-%d", errors="coerce")
+        bad_date += int(dates.isna().sum())
+        parts.append(pd.DataFrame({"listing_id": chunk["listing_id"].to_numpy(),
+                                   "date": dates.to_numpy()}).dropna(subset=["date"]))
+    reviews = (pd.concat(parts, ignore_index=True) if parts
+               else pd.DataFrame({"listing_id": pd.Series(dtype="int64"),
+                                  "date": pd.Series(dtype="datetime64[ns]")}))
+    stats = {
+        "rows_in": rows_in,
+        "rows_out": len(reviews),
+        "dropped_not_retained_listing": rows_in - len(reviews) - bad_date,
+        "dropped_bad_date": bad_date,
+        "listings_with_reviews": int(reviews["listing_id"].nunique()),
+        "date_min": str(reviews["date"].min().date()) if len(reviews) else None,
+        "date_max": str(reviews["date"].max().date()) if len(reviews) else None,
+    }
+    return reviews, stats
+
+
 # ---------- stage ----------
 
 def clean_market(market: Market, settings: dict) -> dict:
@@ -264,9 +303,11 @@ def clean_market(market: Market, settings: dict) -> dict:
     steps = StepLog(rows_in=len(raw), notes=notes)
     listings = clean_listings(raw, market, settings, steps)
     calendar, cal_stats = clean_calendar(raw_dir / "calendar.csv.gz", listings["listing_id"])
+    reviews, review_stats = clean_reviews(raw_dir / "reviews.csv.gz", listings["listing_id"])
 
     listings.to_parquet(out_dir / f"{market.slug}_listings.parquet", index=False)
     calendar.to_parquet(out_dir / f"{market.slug}_calendar.parquet", index=False)
+    reviews.to_parquet(out_dir / f"{market.slug}_reviews.parquet", index=False)
     log.info("%s: listings %s -> %s, calendar %s -> %s", market.slug, f"{steps.rows_in:,}",
              f"{len(listings):,}", f"{cal_stats['rows_in']:,}", f"{cal_stats['rows_out']:,}")
     return {
@@ -276,6 +317,7 @@ def clean_market(market: Market, settings: dict) -> dict:
         "bedroom_bins": listings["bedroom_bin"].value_counts(dropna=False)
                         .rename(index=lambda k: "unknown" if pd.isna(k) else k).to_dict(),
         "calendar": cal_stats,
+        "reviews": review_stats,
     }
 
 
