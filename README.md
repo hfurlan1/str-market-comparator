@@ -6,7 +6,7 @@ Rio de Janeiro) on occupancy, nightly rates, revenue per listing, seasonality an
 share of professionally managed supply, using public [Inside Airbnb](https://insideairbnb.com)
 snapshots (CC BY 4.0).
 
-> Status: Milestone 3 (ingest + clean + analyze). Publish and the dashboard come next. The full brief is in `PROJECT_PROMPT.md`.
+> Status: Milestone 4 (full pipeline + dashboard). Deployment to GitHub Pages comes next. The full brief is in `PROJECT_PROMPT.md`.
 
 ## Setup
 
@@ -57,6 +57,14 @@ sanity table. Headline occupancy is Inside Airbnb's review-based estimate; the c
 blocked-night share is kept as an upper bound only, because blocked nights include owner
 closures and booking-window limits. Seasonality comes from monthly review counts.
 Definitions are in `pipeline/analyze.py` and `PROJECT_PROMPT.md` §6 and §13.
+
+## The dashboard
+
+`python -m pipeline publish` writes five small JSON files to `site/data/` (markets, seasonality,
+price by bedrooms, similarity and a meta file with filters, FX rates and row counts). The site in
+`site/` is plain HTML, CSS and JavaScript with Chart.js 4.4.9 from jsDelivr, pinned with a
+subresource-integrity hash. Every market name, number and sentence on the page is read from those
+JSON files. Preview it with `make serve`; opening `index.html` directly will not load the data.
 
 ## Run
 

@@ -207,3 +207,11 @@ As a result, the calendar made Mallorca look like the *least* seasonal market, a
 2. **Seasonality from reviews.** `reviews.csv.gz` is now a required input (only `listing_id` and `date` are read; reviewer names and comments never enter the pipeline). The index is the coefficient of variation of monthly review counts over the 12 full months before the snapshot month. It only counts listings that already had a review before that window: 14–40% of kept listings were new during the window, and their reviews would make supply growth look like seasonality.
 3. **The calendar diagnostics** (blocked share by nights ahead, booking-window share, blocked share by month) are written to `run_log.json` for the method section and are not used as metrics.
 4. **Robustness:** Clark County ranks first under both baselines and in every leave-one-out run. The order below it (Hawaii, Mallorca, Rio) changes when a market is removed, so the site should present only the top of the ranking as a finding.
+
+## 14. Milestone 4 decisions (2026-12-01)
+
+- **Colors:** five categorical hues that include the fixed teal fail the colorblind checks in every combination tried (validated with an OKLab ΔE script). So market identity is never carried by color: bar charts name markets on the axis (Florida teal, others navy, ΔE 25 between them), seasonality lines are labeled at their ends (Florida bold teal, others muted gray, navy on hover), and bedroom groups use a validated four-step navy ramp.
+- **Extra output:** `site/data/similarity.json` (both baselines, per-metric z-gaps, leave-one-out runs and which ends of the ranking are robust). The headline sentence only names a market as most or least similar if every robustness check agrees.
+- **Card gaps:** shown in percent for dollar values and in percentage points for shares. Arrows are neutral gray, because higher is not better or worse by default.
+- **Accessibility:** every chart has a generated text description and a data table. If Chart.js fails to load, the page says so and still shows the takeaway, the cards, the tables and the method.
+- **Checked** in headless Chrome at 1280 px and 390 px: no console errors, no horizontal scroll on a phone, every dropdown metric renders, hover highlighting works, and the chart-library fallback works.
