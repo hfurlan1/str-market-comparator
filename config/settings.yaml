@@ -30,7 +30,7 @@ metrics:
     - {label: "4+", min: 4, max: null}
   # Equal weights by default. Keys must match the core metrics.
   similarity_weights:
-    occupancy_proxy: 1
+    occupancy_review_based: 1
     adr_usd: 1
     revenue_per_listing_usd: 1
     seasonality_index: 1
