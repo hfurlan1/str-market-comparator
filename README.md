@@ -22,7 +22,7 @@ depending on which markets are compared, so it is reported as tentative.
 | Clark County, NV | US comparison | 6,984 | $260 | 29.5% | $27.9k | 0.14 | 53% | 62 |
 | Hawaii | US comparison | 19,676 | $374 | 22.3% | $30.5k | 0.06 | 63% | 39 |
 | Mallorca, Spain | international | 6,864 | $374 | 17.4% | $23.8k | 0.59 | 56% | 3 |
-| Rio de Janeiro, Brazil | international | 26,977 | $88 | 24.7% | $8.0k | 0.14 | 34% | 0 |
+| Rio de Janeiro, Brazil | international | 26,977 | $88 | 24.7% | $8.0k | 0.13 | 34% | 0 |
 
 Orlando/Kissimmee, home of the resort-style vacation-home communities that motivated the
 question, is not covered by Inside Airbnb, so Broward County stands in as the Florida baseline.
