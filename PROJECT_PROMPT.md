@@ -101,8 +101,8 @@ Compute per market, and per market × month where relevant:
 | `occupancy_proxy` | **Blocked-night share**: share of the next 90 calendar nights marked unavailable (`available == "f"`), averaged across listings. Upper bound on occupancy: owner blocks count as "occupied" |
 | `occupancy_review_based` | Inside Airbnb's `estimated_occupancy_l365d / 365` if that column exists (otherwise skip and log why). Shown **next to** the proxy everywhere, not hidden as a footnote; a large gap between the two is flagged per market |
 | `adr_usd` | Median nightly price (USD), also split by bedrooms: 1, 2, 3, 4+ |
-| `revenue_per_listing_usd` | `adr_usd × occupancy × 365` (annualized proxy), reported twice: once with each occupancy measure, giving an upper and a lower estimate |
-| `seasonality_index` | Coefficient of variation of the monthly unavailable share over the 12 **forward** calendar months from the snapshot date (forward blocks, not past demand; labeled as such) |
+| `revenue_per_listing_usd` | `adr_usd × occupancy_review_based × 365` (annualized). `revenue_per_listing_usd_calendar` uses `occupancy_proxy` instead and is an upper bound (see §13) |
+| `seasonality_index` | Coefficient of variation of monthly **review counts** over the 12 full months before the snapshot month, for listings already reviewed before that window (see §13) |
 | `pro_host_share` | Share of listings whose host has `calculated_host_listings_count >= 5` |
 | `similarity_score` | z-score each core metric across markets, take the Euclidean distance to the baseline, and rescale to 0–100 (100 = identical to Florida). Weights live in `settings.yaml`, equal by default. Also publish each market's per-metric z-gap to the baseline, and a leave-one-out check (re-rank with each non-baseline market removed) so the ranking's stability is visible |
 
@@ -122,7 +122,7 @@ One scrolling page with editorial "data journalism" feel, like a short report yo
 2. **The answer first:** a ranked horizontal bar chart of `similarity_score`, with the baseline highlighted, a short "what drives the gap" breakdown (per-metric z-gaps), a note that the score is relative to only five markets, plus one sentence of takeaway generated from the data (e.g. "Clark County looks most like Florida; Rio looks least like it").
 3. **Market cards:** one card per market showing ADR, occupancy, revenue per listing and pro-host share. Each number shows its gap from Florida (▲/▼ %).
 4. **Compare a metric:** a dropdown to pick a metric, which updates one bar chart across markets.
-5. **Seasonality:** a line chart of the monthly unavailable share, one line per market. Florida is bold and the others are muted, with highlight on hover.
+5. **Seasonality:** a line chart of each month's share of the year's reviews (a proxy for stays), one line per market. Florida is bold and the others are muted, with highlight on hover.
 6. **Price by size:** ADR by bedroom count as grouped bars or a dot plot.
 7. **Method & limits:** plain-language definitions of each metric, the filters, the FX rates and their date, and row counts from the run log. State clearly that occupancy is a **proxy** (blocked nights ≠ booked nights), that seasonality uses forward calendar blocks, that the data is a snapshot, and that Orlando/Kissimmee is not covered by Inside Airbnb so Broward stands in as the Florida baseline.
 8. **Footer:** data credit to Inside Airbnb (CC BY 4.0), link to the repo, and my name.
@@ -193,3 +193,17 @@ Then stop and wait for my go-ahead.
 - **Vacation-home lens property types:** Entire home, villa, townhouse, vacation home, cottage, bungalow, with 3+ bedrooms. That's 2,801 Broward listings.
 - **Studio/1 grouping kept.** Studios are cheaper than 1-bedroom listings in Broward ($143 vs $174 median) and Hawaii ($241 vs $316) but more expensive in Clark County ($194 vs $170). 1-bedroom listings outnumber studios 3–10× everywhere, so the combined median sits close to the 1-bedroom figure.
 - **Calendar checks on every run:** values other than t/f, unparseable dates and duplicate listing-date rows are all dropped and counted. On the 2026-09 data each count is zero. Each listing's calendar starts on its own scrape day, so analyze measures the 90-night window from each listing's first calendar date.
+
+## 13. Milestone 3 decisions (2026-12-01)
+
+The first analyze run showed that the forward calendar records host settings, not just bookings:
+- **Booking windows:** in 60% of Rio, 44% of Clark County and 27% of Broward listings, every night is blocked from some date to the end of the calendar, for 90+ nights.
+- **Seasonal closures:** Mallorca's blocked share peaks in winter, the opposite of its demand.
+- **Lead time:** nights 0–29 days ahead are the most blocked in every market.
+
+As a result, the calendar made Mallorca look like the *least* seasonal market, and its calendar occupancy (54.6%) was 3× the review-based estimate (17.4%). Changes, approved 2026-12-01:
+
+1. **Headline occupancy = `occupancy_review_based`** (Inside Airbnb's model of the past 12 months, capped at 255 nights = 70%, and assuming the same review rate in every market). It drives revenue and the similarity score. The calendar's 90-night blocked share stays in the outputs as `occupancy_proxy`, labeled as an upper bound.
+2. **Seasonality from reviews.** `reviews.csv.gz` is now a required input (only `listing_id` and `date` are read; reviewer names and comments never enter the pipeline). The index is the coefficient of variation of monthly review counts over the 12 full months before the snapshot month. It only counts listings that already had a review before that window: 14–40% of kept listings were new during the window, and their reviews would make supply growth look like seasonality.
+3. **The calendar diagnostics** (blocked share by nights ahead, booking-window share, blocked share by month) are written to `run_log.json` for the method section and are not used as metrics.
+4. **Robustness:** Clark County ranks first under both baselines and in every leave-one-out run. The order below it (Hawaii, Mallorca, Rio) changes when a market is removed, so the site should present only the top of the ranking as a finding.

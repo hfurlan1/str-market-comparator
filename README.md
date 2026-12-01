@@ -6,7 +6,7 @@ Rio de Janeiro) on occupancy, nightly rates, revenue per listing, seasonality an
 share of professionally managed supply, using public [Inside Airbnb](https://insideairbnb.com)
 snapshots (CC BY 4.0).
 
-> Status: Milestone 2 (ingest + clean). Analyze, publish and the dashboard come next. The full brief is in `PROJECT_PROMPT.md`.
+> Status: Milestone 3 (ingest + clean + analyze). Publish and the dashboard come next. The full brief is in `PROJECT_PROMPT.md`.
 
 ## Setup
 
@@ -18,8 +18,8 @@ pip install -r requirements.txt
 
 ## Get the data
 
-Raw files are not committed. Each market needs `listings.csv.gz` and `calendar.csv.gz`
-in `data/raw/<slug>/`; the URLs are in `config/markets.yaml`.
+Raw files are not committed. Each market needs `listings.csv.gz`, `calendar.csv.gz` and
+`reviews.csv.gz` in `data/raw/<slug>/`; the URLs are in `config/markets.yaml`.
 
 `python -m pipeline ingest` downloads any file that is missing. If downloads are blocked
 where you run it, it stops and prints the URL and the exact path to save each file to.
@@ -28,7 +28,7 @@ To fetch everything from a Mac or Linux terminal:
 ```bash
 cd data/raw
 B=https://data.insideairbnb.com
-get() { mkdir -p "$1"; for f in listings calendar; do curl -fL --progress-bar -o "$1/$f.csv.gz" "$B/$2/data/$f.csv.gz" || echo "FAILED: $1 $f"; done; }
+get() { mkdir -p "$1"; for f in listings calendar reviews; do curl -fL --progress-bar -o "$1/$f.csv.gz" "$B/$2/data/$f.csv.gz" || echo "FAILED: $1 $f"; done; }
 get broward-county  united-states/fl/broward-county/2026-09-22
 get clark-county    united-states/nv/clark-county-nv/2026-09-20
 get hawaii          united-states/hi/hawaii/2026-09-17
@@ -48,6 +48,15 @@ trims prices outside the market's 1st–99th percentile. Prices are converted to
 fixed ECB rates (`config/settings.yaml`, each with its date and source); the original
 currency is kept. Every step's row counts and drop reason go to `data/processed/run_log.json`.
 Outputs: `data/interim/<slug>_listings.parquet` and `<slug>_calendar.parquet`.
+
+## What analyze computes
+
+`python -m pipeline analyze` writes `data/processed/metrics.csv`, `metrics_by_month.csv`,
+`adr_by_bedrooms.csv`, `similarity.csv` and `similarity_leave_one_out.csv`, and prints a
+sanity table. Headline occupancy is Inside Airbnb's review-based estimate; the calendar's
+blocked-night share is kept as an upper bound only, because blocked nights include owner
+closures and booking-window limits. Seasonality comes from monthly review counts.
+Definitions are in `pipeline/analyze.py` and `PROJECT_PROMPT.md` §6 and §13.
 
 ## Run
 
