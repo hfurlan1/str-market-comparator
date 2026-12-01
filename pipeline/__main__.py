@@ -6,7 +6,7 @@ import logging
 import sys
 from pathlib import Path
 
-from . import analyze, clean, ingest
+from . import analyze, clean, ingest, publish
 from .config import ConfigError, load_markets, load_settings
 from .runlog import record_stage
 
@@ -78,6 +78,14 @@ def print_sanity_table(processed: Path, summary: dict) -> None:
         print(f"    ! {f}")
 
 
+def stage_publish(markets, settings, args) -> None:
+    summary = publish.run(markets, settings)
+    record_stage(Path(settings["paths"]["processed"]) / "run_log.json", "publish", summary)
+    print(f"  wrote {', '.join(summary['outputs'])} to {settings['paths']['site_data']}")
+    print(f"  most similar (robust): {summary['most_similar']}; "
+          f"least similar (robust): {summary['least_similar']}")
+
+
 def stage_not_built(name: str):
     def _stage(markets, settings, args) -> None:
         raise NotImplementedError(f"the '{name}' stage is not built yet")
@@ -88,7 +96,7 @@ HANDLERS = {
     "ingest": stage_ingest,
     "clean": stage_clean,
     "analyze": stage_analyze,
-    "publish": stage_not_built("publish"),
+    "publish": stage_publish,
 }
 
 
