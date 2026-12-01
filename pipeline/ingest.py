@@ -24,13 +24,14 @@ from .runlog import now_iso
 
 log = logging.getLogger(__name__)
 
-KINDS = ("listings", "calendar")
+KINDS = ("listings", "calendar", "reviews")
 # Columns each file must have for later stages to work.
 REQUIRED_COLUMNS = {
     "listings": {"id", "room_type", "price", "bedrooms", "availability_365",
                  "number_of_reviews_ltm", "minimum_nights",
                  "calculated_host_listings_count"},
     "calendar": {"listing_id", "date", "available"},
+    "reviews": {"listing_id", "date"},
 }
 csv.field_size_limit(2**31 - 1)  # listing descriptions can be very long
 

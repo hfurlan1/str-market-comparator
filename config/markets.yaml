@@ -11,6 +11,7 @@ markets:
     snapshot_date: 2026-09-22
     snapshot_url_listings: https://data.insideairbnb.com/united-states/fl/broward-county/2026-09-22/data/listings.csv.gz
     snapshot_url_calendar: https://data.insideairbnb.com/united-states/fl/broward-county/2026-09-22/data/calendar.csv.gz
+    snapshot_url_reviews: https://data.insideairbnb.com/united-states/fl/broward-county/2026-09-22/data/reviews.csv.gz
 
   - slug: clark-county
     display_name: Clark County, NV
@@ -19,6 +20,7 @@ markets:
     snapshot_date: 2026-09-20
     snapshot_url_listings: https://data.insideairbnb.com/united-states/nv/clark-county-nv/2026-09-20/data/listings.csv.gz
     snapshot_url_calendar: https://data.insideairbnb.com/united-states/nv/clark-county-nv/2026-09-20/data/calendar.csv.gz
+    snapshot_url_reviews: https://data.insideairbnb.com/united-states/nv/clark-county-nv/2026-09-20/data/reviews.csv.gz
 
   - slug: hawaii
     display_name: Hawaii
@@ -27,6 +29,7 @@ markets:
     snapshot_date: 2026-09-17
     snapshot_url_listings: https://data.insideairbnb.com/united-states/hi/hawaii/2026-09-17/data/listings.csv.gz
     snapshot_url_calendar: https://data.insideairbnb.com/united-states/hi/hawaii/2026-09-17/data/calendar.csv.gz
+    snapshot_url_reviews: https://data.insideairbnb.com/united-states/hi/hawaii/2026-09-17/data/reviews.csv.gz
 
   - slug: mallorca
     display_name: Mallorca, Spain
@@ -35,6 +38,7 @@ markets:
     snapshot_date: 2026-09-19
     snapshot_url_listings: https://data.insideairbnb.com/spain/islas-baleares/mallorca/2026-09-19/data/listings.csv.gz
     snapshot_url_calendar: https://data.insideairbnb.com/spain/islas-baleares/mallorca/2026-09-19/data/calendar.csv.gz
+    snapshot_url_reviews: https://data.insideairbnb.com/spain/islas-baleares/mallorca/2026-09-19/data/reviews.csv.gz
 
   - slug: rio-de-janeiro
     display_name: Rio de Janeiro, Brazil
@@ -43,3 +47,4 @@ markets:
     snapshot_date: 2026-09-22
     snapshot_url_listings: https://data.insideairbnb.com/brazil/rj/rio-de-janeiro/2026-09-22/data/listings.csv.gz
     snapshot_url_calendar: https://data.insideairbnb.com/brazil/rj/rio-de-janeiro/2026-09-22/data/calendar.csv.gz
+    snapshot_url_reviews: https://data.insideairbnb.com/brazil/rj/rio-de-janeiro/2026-09-22/data/reviews.csv.gz

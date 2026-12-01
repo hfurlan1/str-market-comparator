@@ -9,7 +9,7 @@ import yaml
 ROLES = {"baseline", "case_study", "us_comparison", "international"}
 REQUIRED_MARKET_KEYS = (
     "slug", "display_name", "role", "currency",
-    "snapshot_url_listings", "snapshot_url_calendar", "snapshot_date",
+    "snapshot_url_listings", "snapshot_url_calendar", "snapshot_url_reviews", "snapshot_date",
 )
 
 
@@ -25,10 +25,11 @@ class Market:
     currency: str
     snapshot_url_listings: str
     snapshot_url_calendar: str
+    snapshot_url_reviews: str
     snapshot_date: str
 
     def url_for(self, kind: str) -> str:
-        """Return the snapshot URL for 'listings' or 'calendar'."""
+        """Return the snapshot URL for 'listings', 'calendar' or 'reviews'."""
         return getattr(self, f"snapshot_url_{kind}")
 
 
@@ -39,7 +40,7 @@ def _market_from_dict(entry: dict, index: int) -> Market:
     values = {k: str(entry[k]) for k in REQUIRED_MARKET_KEYS}
     if values["role"] not in ROLES:
         raise ConfigError(f"{values['slug']}: role must be one of {sorted(ROLES)}")
-    for kind in ("listings", "calendar"):
+    for kind in ("listings", "calendar", "reviews"):
         if values["snapshot_date"] not in values[f"snapshot_url_{kind}"]:
             raise ConfigError(
                 f"{values['slug']}: snapshot_date {values['snapshot_date']} "

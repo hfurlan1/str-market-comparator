@@ -24,6 +24,7 @@ def market() -> Market:
         slug="tiny-market", display_name="Tiny Market", role="baseline", currency="USD",
         snapshot_url_listings="https://example.test/tiny/2026-09-22/data/listings.csv.gz",
         snapshot_url_calendar="https://example.test/tiny/2026-09-22/data/calendar.csv.gz",
+        snapshot_url_reviews="https://example.test/tiny/2026-09-22/data/reviews.csv.gz",
         snapshot_date="2026-09-22",
     )
 
@@ -32,6 +33,6 @@ def market() -> Market:
 def placed(tmp_path, market):
     """A raw dir where both files were placed by hand."""
     raw = tmp_path / "raw"
-    for kind in ("listings", "calendar"):
+    for kind in ("listings", "calendar", "reviews"):
         gzip_fixture(kind, raw / market.slug / f"{kind}.csv.gz")
     return raw

@@ -22,6 +22,7 @@ def test_manual_files_counted_and_manifest_written(placed, market):
     # The listings fixture has a quoted multi-line field: 3 records, not 4 lines.
     assert files["listings"]["rows"] == 3
     assert files["calendar"]["rows"] == 4
+    assert files["reviews"]["rows"] == 3
     assert files["listings"]["source"] == "manual"
     assert manifest["snapshot_date"] == "2026-09-22"
     on_disk = json.loads((placed / market.slug / "manifest.json").read_text())
@@ -46,7 +47,7 @@ def test_download_used_only_when_missing(tmp_path, market):
     raw = tmp_path / "raw"
     gzip_fixture("listings", raw / market.slug / "listings.csv.gz")  # only listings placed
     manifest = ingest.ingest_market(market, raw, downloader=fake)
-    assert calls == [market.snapshot_url_calendar]
+    assert calls == [market.snapshot_url_calendar, market.snapshot_url_reviews]
     assert manifest["files"]["calendar"]["source"] == "downloaded"
     assert manifest["files"]["listings"]["source"] == "manual"
 
@@ -59,7 +60,7 @@ def test_force_redownloads(placed, market):
         gzip_fixture(dest.name.split(".")[0], dest)
 
     ingest.ingest_market(market, placed, force=True, downloader=fake)
-    assert len(calls) == 2
+    assert len(calls) == 3
 
 
 def test_rerun_reuses_manifest_when_files_unchanged(placed, market, monkeypatch):

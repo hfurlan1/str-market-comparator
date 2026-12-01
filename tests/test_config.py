@@ -21,6 +21,7 @@ def entry(**overrides):
         "snapshot_date": "2026-09-22",
         "snapshot_url_listings": "https://x.test/2026-09-22/data/listings.csv.gz",
         "snapshot_url_calendar": "https://x.test/2026-09-22/data/calendar.csv.gz",
+        "snapshot_url_reviews": "https://x.test/2026-09-22/data/reviews.csv.gz",
     }
     return {**base, **overrides}
 
