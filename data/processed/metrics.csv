@@ -1,0 +1,7 @@
+slug,variant,display_name,role,currency,snapshot_date,n_listings,n_listings_with_calendar,occupancy_proxy,occupancy_review_based,adr_usd,revenue_per_listing_usd,revenue_per_listing_usd_calendar,seasonality_index,reviews_in_seasonality_window,seasonality_listings,pro_host_share,similarity_score,rank
+broward-county,all,"Broward County, FL",baseline,USD,2026-09-22,9909,9909,0.278566,0.253857,247.5,22932.826975,25164.961651,0.187381,127384,6782,0.55495,100.0,1.0
+broward-county,vacation_home_lens,"Broward County, FL",baseline,USD,2026-09-22,2801,2801,0.298032,0.289139,422.67,44606.850418,45978.821913,0.17585,38535,1925,0.389147,,
+clark-county,all,"Clark County, NV",us_comparison,USD,2026-09-20,6984,6984,0.32622,0.294507,259.885,27936.37231,30944.608579,0.143888,115793,5221,0.534221,62.001547,2.0
+hawaii,all,Hawaii,us_comparison,USD,2026-09-17,19676,19676,0.467745,0.223456,373.77,30485.183461,63812.636979,0.061199,241868,15889,0.634783,39.023063,3.0
+mallorca,all,"Mallorca, Spain",international,EUR,2026-09-19,6864,6864,0.546436,0.173853,374.36382,23755.795055,74666.474846,0.593012,56220,5887,0.556381,3.390313,4.0
+rio-de-janeiro,all,"Rio de Janeiro, Brazil",international,BRL,2026-09-22,26977,26977,0.326072,0.246566,88.423169,7957.786902,10523.796714,0.134724,298449,16319,0.335434,0.0,5.0

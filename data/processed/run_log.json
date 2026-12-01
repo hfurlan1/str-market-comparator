@@ -1,0 +1,707 @@
+{
+  "ingest": {
+    "completed_at": "2026-12-01T18:36:44+00:00",
+    "markets": {
+      "broward-county": {
+        "snapshot_date": "2026-09-22",
+        "listings_rows": 17630,
+        "calendar_rows": 6434970,
+        "reviews_rows": 705530,
+        "listings_source": "manual",
+        "calendar_source": "manual",
+        "reviews_source": "manual"
+      },
+      "clark-county": {
+        "snapshot_date": "2026-09-20",
+        "listings_rows": 20651,
+        "calendar_rows": 7537733,
+        "reviews_rows": 744753,
+        "listings_source": "manual",
+        "calendar_source": "manual",
+        "reviews_source": "manual"
+      },
+      "hawaii": {
+        "snapshot_date": "2026-09-17",
+        "listings_rows": 38779,
+        "calendar_rows": 14154674,
+        "reviews_rows": 1601961,
+        "listings_source": "manual",
+        "calendar_source": "manual",
+        "reviews_source": "manual"
+      },
+      "mallorca": {
+        "snapshot_date": "2026-09-19",
+        "listings_rows": 14901,
+        "calendar_rows": 5438865,
+        "reviews_rows": 458648,
+        "listings_source": "manual",
+        "calendar_source": "manual",
+        "reviews_source": "manual"
+      },
+      "rio-de-janeiro": {
+        "snapshot_date": "2026-09-22",
+        "listings_rows": 48247,
+        "calendar_rows": 17610155,
+        "reviews_rows": 1461658,
+        "listings_source": "manual",
+        "calendar_source": "manual",
+        "reviews_source": "manual"
+      }
+    }
+  },
+  "clean": {
+    "completed_at": "2026-12-01T18:37:29+00:00",
+    "settings": {
+      "filters": {
+        "room_type": "Entire home/apt",
+        "min_number_of_reviews_ltm": 1,
+        "min_availability_365": 1,
+        "max_minimum_nights_exclusive": 30,
+        "price_trim_lower_pct": 1,
+        "price_trim_upper_pct": 99
+      },
+      "fx": {
+        "source": "ECB euro foreign exchange reference rates (14:10 CET), as republished by Banca d'Italia",
+        "rates": {
+          "USD": {
+            "local_per_usd": 1.0
+          },
+          "EUR": {
+            "as_of": "2026-09-18",
+            "currency_per_eur": 1.0,
+            "usd_per_eur": 1.146,
+            "source_url": "https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260918"
+          },
+          "BRL": {
+            "as_of": "2026-09-22",
+            "currency_per_eur": 5.8726,
+            "usd_per_eur": 1.1463,
+            "source_url": "https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260922"
+          }
+        }
+      }
+    },
+    "markets": {
+      "broward-county": {
+        "currency": "USD",
+        "listings": {
+          "rows_in": 17630,
+          "rows_out": 9909,
+          "steps": [
+            {
+              "step": "valid_id",
+              "reason": "listing id missing or not numeric",
+              "rows_in": 17630,
+              "rows_out": 17630,
+              "dropped": 0
+            },
+            {
+              "step": "room_type",
+              "reason": "room_type is not 'Entire home/apt'",
+              "rows_in": 17630,
+              "rows_out": 14820,
+              "dropped": 2810
+            },
+            {
+              "step": "valid_price",
+              "reason": "price blank, unparseable or not positive (listing not bookable)",
+              "rows_in": 14820,
+              "rows_out": 13798,
+              "dropped": 1022
+            },
+            {
+              "step": "currency_check",
+              "reason": "price quote currency is not USD",
+              "rows_in": 13798,
+              "rows_out": 13798,
+              "dropped": 0
+            },
+            {
+              "step": "active",
+              "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+              "rows_in": 13798,
+              "rows_out": 10274,
+              "dropped": 3524
+            },
+            {
+              "step": "short_stay",
+              "reason": "minimum_nights is 30 or more (monthly rental)",
+              "rows_in": 10274,
+              "rows_out": 10109,
+              "dropped": 165
+            },
+            {
+              "step": "price_trim",
+              "reason": "price outside the market's p1\u2013p99 range [85.00, 1328.25] USD",
+              "rows_in": 10109,
+              "rows_out": 9909,
+              "dropped": 200
+            }
+          ],
+          "notes": [
+            "active rule diagnostic: the original OR rule would keep 13798 of 13798 rows at this step; the AND rule keeps 10274",
+            "FX: 1 USD = 1.000000 USD"
+          ]
+        },
+        "vacation_home_lens_rows": 2801,
+        "bedroom_bins": {
+          "Studio/1": 4213,
+          "2": 2576,
+          "3": 1799,
+          "4+": 1316,
+          "unknown": 5
+        },
+        "calendar": {
+          "rows_in": 6434970,
+          "rows_out": 3616792,
+          "dropped_not_retained_listing": 2818178,
+          "dropped_duplicate_listing_date": 0,
+          "dropped_bad_available_value": 0,
+          "dropped_bad_date": 0,
+          "listings_with_calendar": 9909,
+          "listings_without_calendar": 0,
+          "days_per_listing_min": 365,
+          "days_per_listing_max": 368,
+          "date_min": "2026-09-23",
+          "date_max": "2027-09-25",
+          "note": "calendar has no price column in these snapshots; ADR comes from listings price (a quote for one short stay right after the scrape)"
+        },
+        "reviews": {
+          "rows_in": 705530,
+          "rows_out": 568035,
+          "dropped_not_retained_listing": 137495,
+          "dropped_bad_date": 0,
+          "listings_with_reviews": 9909,
+          "date_min": "2011-08-23",
+          "date_max": "2026-09-25"
+        }
+      },
+      "clark-county": {
+        "currency": "USD",
+        "listings": {
+          "rows_in": 20651,
+          "rows_out": 6984,
+          "steps": [
+            {
+              "step": "valid_id",
+              "reason": "listing id missing or not numeric",
+              "rows_in": 20651,
+              "rows_out": 20651,
+              "dropped": 0
+            },
+            {
+              "step": "room_type",
+              "reason": "room_type is not 'Entire home/apt'",
+              "rows_in": 20651,
+              "rows_out": 14304,
+              "dropped": 6347
+            },
+            {
+              "step": "valid_price",
+              "reason": "price blank, unparseable or not positive (listing not bookable)",
+              "rows_in": 14304,
+              "rows_out": 12429,
+              "dropped": 1875
+            },
+            {
+              "step": "currency_check",
+              "reason": "price quote currency is not USD",
+              "rows_in": 12429,
+              "rows_out": 12429,
+              "dropped": 0
+            },
+            {
+              "step": "active",
+              "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+              "rows_in": 12429,
+              "rows_out": 8031,
+              "dropped": 4398
+            },
+            {
+              "step": "short_stay",
+              "reason": "minimum_nights is 30 or more (monthly rental)",
+              "rows_in": 8031,
+              "rows_out": 7128,
+              "dropped": 903
+            },
+            {
+              "step": "price_trim",
+              "reason": "price outside the market's p1\u2013p99 range [79.03, 1499.07] USD",
+              "rows_in": 7128,
+              "rows_out": 6984,
+              "dropped": 144
+            }
+          ],
+          "notes": [
+            "active rule diagnostic: the original OR rule would keep 12429 of 12429 rows at this step; the AND rule keeps 8031",
+            "FX: 1 USD = 1.000000 USD"
+          ]
+        },
+        "vacation_home_lens_rows": 3065,
+        "bedroom_bins": {
+          "Studio/1": 2428,
+          "4+": 2054,
+          "2": 1274,
+          "3": 1227,
+          "unknown": 1
+        },
+        "calendar": {
+          "rows_in": 7537733,
+          "rows_out": 2549161,
+          "dropped_not_retained_listing": 4988572,
+          "dropped_duplicate_listing_date": 0,
+          "dropped_bad_available_value": 0,
+          "dropped_bad_date": 0,
+          "listings_with_calendar": 6984,
+          "listings_without_calendar": 0,
+          "days_per_listing_min": 365,
+          "days_per_listing_max": 366,
+          "date_min": "2026-09-21",
+          "date_max": "2027-09-22",
+          "note": "calendar has no price column in these snapshots; ADR comes from listings price (a quote for one short stay right after the scrape)"
+        },
+        "reviews": {
+          "rows_in": 744753,
+          "rows_out": 544614,
+          "dropped_not_retained_listing": 200139,
+          "dropped_bad_date": 0,
+          "listings_with_reviews": 6984,
+          "date_min": "2011-06-28",
+          "date_max": "2026-09-22"
+        }
+      },
+      "hawaii": {
+        "currency": "USD",
+        "listings": {
+          "rows_in": 38779,
+          "rows_out": 19676,
+          "steps": [
+            {
+              "step": "valid_id",
+              "reason": "listing id missing or not numeric",
+              "rows_in": 38779,
+              "rows_out": 38779,
+              "dropped": 0
+            },
+            {
+              "step": "room_type",
+              "reason": "room_type is not 'Entire home/apt'",
+              "rows_in": 38779,
+              "rows_out": 34240,
+              "dropped": 4539
+            },
+            {
+              "step": "valid_price",
+              "reason": "price blank, unparseable or not positive (listing not bookable)",
+              "rows_in": 34240,
+              "rows_out": 31117,
+              "dropped": 3123
+            },
+            {
+              "step": "currency_check",
+              "reason": "price quote currency is not USD",
+              "rows_in": 31117,
+              "rows_out": 31117,
+              "dropped": 0
+            },
+            {
+              "step": "active",
+              "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+              "rows_in": 31117,
+              "rows_out": 20840,
+              "dropped": 10277
+            },
+            {
+              "step": "short_stay",
+              "reason": "minimum_nights is 30 or more (monthly rental)",
+              "rows_in": 20840,
+              "rows_out": 20078,
+              "dropped": 762
+            },
+            {
+              "step": "price_trim",
+              "reason": "price outside the market's p1\u2013p99 range [115.64, 2617.89] USD",
+              "rows_in": 20078,
+              "rows_out": 19676,
+              "dropped": 402
+            }
+          ],
+          "notes": [
+            "active rule diagnostic: the original OR rule would keep 31117 of 31117 rows at this step; the AND rule keeps 20840",
+            "FX: 1 USD = 1.000000 USD"
+          ]
+        },
+        "vacation_home_lens_rows": 2051,
+        "bedroom_bins": {
+          "Studio/1": 10362,
+          "2": 6125,
+          "3": 2249,
+          "4+": 914,
+          "unknown": 26
+        },
+        "calendar": {
+          "rows_in": 14154674,
+          "rows_out": 7181745,
+          "dropped_not_retained_listing": 6972929,
+          "dropped_duplicate_listing_date": 0,
+          "dropped_bad_available_value": 0,
+          "dropped_bad_date": 0,
+          "listings_with_calendar": 19676,
+          "listings_without_calendar": 0,
+          "days_per_listing_min": 365,
+          "days_per_listing_max": 367,
+          "date_min": "2026-09-19",
+          "date_max": "2027-09-20",
+          "note": "calendar has no price column in these snapshots; ADR comes from listings price (a quote for one short stay right after the scrape)"
+        },
+        "reviews": {
+          "rows_in": 1601961,
+          "rows_out": 1322262,
+          "dropped_not_retained_listing": 279699,
+          "dropped_bad_date": 0,
+          "listings_with_reviews": 19676,
+          "date_min": "2010-02-16",
+          "date_max": "2026-09-20"
+        }
+      },
+      "mallorca": {
+        "currency": "EUR",
+        "listings": {
+          "rows_in": 14901,
+          "rows_out": 6864,
+          "steps": [
+            {
+              "step": "valid_id",
+              "reason": "listing id missing or not numeric",
+              "rows_in": 14901,
+              "rows_out": 14901,
+              "dropped": 0
+            },
+            {
+              "step": "room_type",
+              "reason": "room_type is not 'Entire home/apt'",
+              "rows_in": 14901,
+              "rows_out": 13941,
+              "dropped": 960
+            },
+            {
+              "step": "valid_price",
+              "reason": "price blank, unparseable or not positive (listing not bookable)",
+              "rows_in": 13941,
+              "rows_out": 10225,
+              "dropped": 3716
+            },
+            {
+              "step": "currency_check",
+              "reason": "price quote currency is not EUR",
+              "rows_in": 10225,
+              "rows_out": 10225,
+              "dropped": 0
+            },
+            {
+              "step": "active",
+              "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+              "rows_in": 10225,
+              "rows_out": 7279,
+              "dropped": 2946
+            },
+            {
+              "step": "short_stay",
+              "reason": "minimum_nights is 30 or more (monthly rental)",
+              "rows_in": 7279,
+              "rows_out": 7006,
+              "dropped": 273
+            },
+            {
+              "step": "price_trim",
+              "reason": "price outside the market's p1\u2013p99 range [95.13, 3187.70] EUR",
+              "rows_in": 7006,
+              "rows_out": 6864,
+              "dropped": 142
+            }
+          ],
+          "notes": [
+            "active rule diagnostic: the original OR rule would keep 10220 of 10225 rows at this step; the AND rule keeps 7279",
+            "FX: 1 USD = 0.872600 EUR"
+          ]
+        },
+        "vacation_home_lens_rows": 4068,
+        "bedroom_bins": {
+          "3": 2391,
+          "4+": 2274,
+          "2": 1479,
+          "Studio/1": 717,
+          "unknown": 3
+        },
+        "calendar": {
+          "rows_in": 5438865,
+          "rows_out": 2505360,
+          "dropped_not_retained_listing": 2933505,
+          "dropped_duplicate_listing_date": 0,
+          "dropped_bad_available_value": 0,
+          "dropped_bad_date": 0,
+          "listings_with_calendar": 6864,
+          "listings_without_calendar": 0,
+          "days_per_listing_min": 365,
+          "days_per_listing_max": 365,
+          "date_min": "2026-09-19",
+          "date_max": "2027-09-18",
+          "note": "calendar has no price column in these snapshots; ADR comes from listings price (a quote for one short stay right after the scrape)"
+        },
+        "reviews": {
+          "rows_in": 458648,
+          "rows_out": 304426,
+          "dropped_not_retained_listing": 154222,
+          "dropped_bad_date": 0,
+          "listings_with_reviews": 6864,
+          "date_min": "2011-09-15",
+          "date_max": "2026-09-19"
+        }
+      },
+      "rio-de-janeiro": {
+        "currency": "BRL",
+        "listings": {
+          "rows_in": 48247,
+          "rows_out": 26977,
+          "steps": [
+            {
+              "step": "valid_id",
+              "reason": "listing id missing or not numeric",
+              "rows_in": 48247,
+              "rows_out": 48247,
+              "dropped": 0
+            },
+            {
+              "step": "room_type",
+              "reason": "room_type is not 'Entire home/apt'",
+              "rows_in": 48247,
+              "rows_out": 39334,
+              "dropped": 8913
+            },
+            {
+              "step": "valid_price",
+              "reason": "price blank, unparseable or not positive (listing not bookable)",
+              "rows_in": 39334,
+              "rows_out": 36148,
+              "dropped": 3186
+            },
+            {
+              "step": "currency_check",
+              "reason": "price quote currency is not BRL",
+              "rows_in": 36148,
+              "rows_out": 36148,
+              "dropped": 0
+            },
+            {
+              "step": "active",
+              "reason": "fewer than 1 reviews in last 12 months or availability_365 below 1",
+              "rows_in": 36148,
+              "rows_out": 27611,
+              "dropped": 8537
+            },
+            {
+              "step": "short_stay",
+              "reason": "minimum_nights is 30 or more (monthly rental)",
+              "rows_in": 27611,
+              "rows_out": 27528,
+              "dropped": 83
+            },
+            {
+              "step": "price_trim",
+              "reason": "price outside the market's p1\u2013p99 range [150.00, 3617.91] BRL",
+              "rows_in": 27528,
+              "rows_out": 26977,
+              "dropped": 551
+            }
+          ],
+          "notes": [
+            "active rule diagnostic: the original OR rule would keep 36148 of 36148 rows at this step; the AND rule keeps 27611",
+            "FX: 1 USD = 5.123092 BRL"
+          ]
+        },
+        "vacation_home_lens_rows": 344,
+        "bedroom_bins": {
+          "Studio/1": 17476,
+          "2": 6810,
+          "3": 2225,
+          "4+": 456,
+          "unknown": 10
+        },
+        "calendar": {
+          "rows_in": 17610155,
+          "rows_out": 9846605,
+          "dropped_not_retained_listing": 7763550,
+          "dropped_duplicate_listing_date": 0,
+          "dropped_bad_available_value": 0,
+          "dropped_bad_date": 0,
+          "listings_with_calendar": 26977,
+          "listings_without_calendar": 0,
+          "days_per_listing_min": 365,
+          "days_per_listing_max": 365,
+          "date_min": "2026-09-23",
+          "date_max": "2027-09-28",
+          "note": "calendar has no price column in these snapshots; ADR comes from listings price (a quote for one short stay right after the scrape)"
+        },
+        "reviews": {
+          "rows_in": 1461658,
+          "rows_out": 1175335,
+          "dropped_not_retained_listing": 286323,
+          "dropped_bad_date": 0,
+          "listings_with_reviews": 26977,
+          "date_min": "2010-06-07",
+          "date_max": "2026-09-28"
+        }
+      }
+    }
+  },
+  "analyze": {
+    "completed_at": "2026-12-01T18:38:12+00:00",
+    "outputs": [
+      "adr_by_bedrooms.csv",
+      "metrics.csv",
+      "metrics_by_month.csv",
+      "similarity.csv",
+      "similarity_leave_one_out.csv"
+    ],
+    "baseline": "broward-county",
+    "similarity_weights": {
+      "occupancy_review_based": 1,
+      "adr_usd": 1,
+      "revenue_per_listing_usd": 1,
+      "seasonality_index": 1,
+      "pro_host_share": 1
+    },
+    "sanity_flags": [
+      "mallorca: calendar proxy and review-based occupancy differ by +37 points"
+    ],
+    "leave_one_out_all_stable": false,
+    "review_occupancy_note": "Inside Airbnb caps estimated_occupancy_l365d at 255 nights (70%)",
+    "calendar_diagnostics": {
+      "broward-county": {
+        "blocked_share_by_nights_ahead": {
+          "0-29": 0.358,
+          "30-59": 0.2536,
+          "60-89": 0.2241,
+          "90-179": 0.3198,
+          "180-269": 0.2176,
+          "270+": 0.3053
+        },
+        "share_listings_blocked_to_end_for_90_plus_nights": 0.27,
+        "blocked_share_by_month": {
+          "Jan": 0.2925,
+          "Feb": 0.362,
+          "Mar": 0.2781,
+          "Apr": 0.2257,
+          "May": 0.2003,
+          "Jun": 0.2291,
+          "Jul": 0.3015,
+          "Aug": 0.3028,
+          "Sep": 0.3484,
+          "Oct": 0.3215,
+          "Nov": 0.2474,
+          "Dec": 0.2643
+        }
+      },
+      "clark-county": {
+        "blocked_share_by_nights_ahead": {
+          "0-29": 0.4352,
+          "30-59": 0.3067,
+          "60-89": 0.2368,
+          "90-179": 0.2604,
+          "180-269": 0.3294,
+          "270+": 0.5032
+        },
+        "share_listings_blocked_to_end_for_90_plus_nights": 0.4379,
+        "blocked_share_by_month": {
+          "Jan": 0.2598,
+          "Feb": 0.2483,
+          "Mar": 0.269,
+          "Apr": 0.3083,
+          "May": 0.3646,
+          "Jun": 0.3727,
+          "Jul": 0.4889,
+          "Aug": 0.5148,
+          "Sep": 0.5201,
+          "Oct": 0.39,
+          "Nov": 0.2786,
+          "Dec": 0.2579
+        }
+      },
+      "hawaii": {
+        "blocked_share_by_nights_ahead": {
+          "0-29": 0.5691,
+          "30-59": 0.4501,
+          "60-89": 0.384,
+          "90-179": 0.4184,
+          "180-269": 0.2505,
+          "270+": 0.2587
+        },
+        "share_listings_blocked_to_end_for_90_plus_nights": 0.188,
+        "blocked_share_by_month": {
+          "Jan": 0.4327,
+          "Feb": 0.4199,
+          "Mar": 0.3126,
+          "Apr": 0.254,
+          "May": 0.2248,
+          "Jun": 0.2554,
+          "Jul": 0.2652,
+          "Aug": 0.2426,
+          "Sep": 0.3862,
+          "Oct": 0.5141,
+          "Nov": 0.4314,
+          "Dec": 0.4372
+        }
+      },
+      "mallorca": {
+        "blocked_share_by_nights_ahead": {
+          "0-29": 0.6928,
+          "30-59": 0.4755,
+          "60-89": 0.471,
+          "90-179": 0.5317,
+          "180-269": 0.4075,
+          "270+": 0.4297
+        },
+        "share_listings_blocked_to_end_for_90_plus_nights": 0.237,
+        "blocked_share_by_month": {
+          "Jan": 0.5466,
+          "Feb": 0.5393,
+          "Mar": 0.4698,
+          "Apr": 0.3646,
+          "May": 0.4176,
+          "Jun": 0.4236,
+          "Jul": 0.4472,
+          "Aug": 0.448,
+          "Sep": 0.5289,
+          "Oct": 0.5839,
+          "Nov": 0.4547,
+          "Dec": 0.515
+        }
+      },
+      "rio-de-janeiro": {
+        "blocked_share_by_nights_ahead": {
+          "0-29": 0.4274,
+          "30-59": 0.2954,
+          "60-89": 0.2554,
+          "90-179": 0.4379,
+          "180-269": 0.5032,
+          "270+": 0.6346
+        },
+        "share_listings_blocked_to_end_for_90_plus_nights": 0.6019,
+        "blocked_share_by_month": {
+          "Jan": 0.4318,
+          "Feb": 0.4676,
+          "Mar": 0.4062,
+          "Apr": 0.5052,
+          "May": 0.5052,
+          "Jun": 0.5349,
+          "Jul": 0.6331,
+          "Aug": 0.6345,
+          "Sep": 0.6264,
+          "Oct": 0.3778,
+          "Nov": 0.2861,
+          "Dec": 0.3231
+        }
+      }
+    }
+  }
+}

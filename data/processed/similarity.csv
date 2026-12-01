@@ -1,0 +1,11 @@
+slug,z_gap_occupancy_review_based,z_gap_adr_usd,z_gap_revenue_per_listing_usd,z_gap_seasonality_index,z_gap_pro_host_share,distance,similarity_score,rank,baseline_variant
+broward-county,0.0,0.0,0.0,0.0,0.0,0.0,100.0,1,all
+clark-county,1.026356,0.117839,0.639076,-0.230252,-0.207419,0.560669,62.001547,2,all
+hawaii,-0.767595,1.201413,0.964622,-0.668007,0.798834,0.899718,39.023063,3,all
+mallorca,-2.019989,1.207063,0.105113,2.147409,0.01432,1.425481,3.390313,4,all
+rio-de-janeiro,-0.184091,-1.513558,-1.912681,-0.278768,-2.196535,1.475505,0.0,5,all
+broward-county,0.0,0.0,0.0,0.0,0.0,0.0,100.0,1,vacation_home_lens
+clark-county,0.120472,-1.353529,-1.412811,-0.168755,1.309302,1.056915,45.151688,2,vacation_home_lens
+hawaii,-1.474163,-0.406595,-1.196801,-0.605347,2.216883,1.345498,30.175728,3,vacation_home_lens
+mallorca,-2.58741,-0.401658,-1.767112,2.202588,1.509298,1.849761,4.007122,4,vacation_home_lens
+rio-de-janeiro,-0.955488,-2.779205,-3.105982,-0.217143,-0.484761,1.926977,0.0,5,vacation_home_lens

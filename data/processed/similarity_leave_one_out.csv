@@ -1,0 +1,5 @@
+dropped,ranking,same_order_as_full
+clark-county,hawaii > rio-de-janeiro > mallorca,False
+hawaii,clark-county > mallorca > rio-de-janeiro,True
+mallorca,clark-county > rio-de-janeiro > hawaii,False
+rio-de-janeiro,clark-county > mallorca > hawaii,False
