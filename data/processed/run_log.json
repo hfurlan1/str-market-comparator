@@ -1,6 +1,6 @@
 {
   "ingest": {
-    "completed_at": "2026-12-01T18:36:44+00:00",
+    "completed_at": "2026-12-01T18:47:36+00:00",
     "markets": {
       "broward-county": {
         "snapshot_date": "2026-09-22",
@@ -50,7 +50,7 @@
     }
   },
   "clean": {
-    "completed_at": "2026-12-01T18:37:29+00:00",
+    "completed_at": "2026-12-01T18:48:14+00:00",
     "settings": {
       "filters": {
         "room_type": "Entire home/apt",
@@ -555,7 +555,7 @@
     }
   },
   "analyze": {
-    "completed_at": "2026-12-01T18:38:12+00:00",
+    "completed_at": "2026-12-01T18:48:19+00:00",
     "outputs": [
       "adr_by_bedrooms.csv",
       "metrics.csv",
@@ -703,5 +703,17 @@
         }
       }
     }
+  },
+  "publish": {
+    "completed_at": "2026-12-01T18:48:19+00:00",
+    "outputs": [
+      "adr_by_bedrooms.json",
+      "markets.json",
+      "meta.json",
+      "seasonality.json",
+      "similarity.json"
+    ],
+    "most_similar": "clark-county",
+    "least_similar": null
   }
 }
